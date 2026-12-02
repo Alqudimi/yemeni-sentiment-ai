@@ -1,0 +1,113 @@
+{
+  "loss_and_imbalance": {
+    "cross_entropy": {
+      "val_macro_f1": 0.559,
+      "val_weighted_f1": 0.7035,
+      "val_accuracy": 0.7058,
+      "val_balanced_accuracy": 0.5559,
+      "val_mcc": 0.6436,
+      "val_ece_cal": 0.0284,
+      "best_epoch": 3,
+      "train_seconds": 333.7
+    },
+    "label_smoothing": {
+      "val_macro_f1": 0.5583,
+      "val_weighted_f1": 0.7027,
+      "val_accuracy": 0.7047,
+      "val_balanced_accuracy": 0.5546,
+      "val_mcc": 0.6428,
+      "val_ece_cal": 0.0393,
+      "best_epoch": 3,
+      "train_seconds": 371.6
+    },
+    "weighted_ce_sqrt": {
+      "val_macro_f1": 0.561,
+      "val_weighted_f1": 0.6984,
+      "val_accuracy": 0.6949,
+      "val_balanced_accuracy": 0.595,
+      "val_mcc": 0.636,
+      "val_ece_cal": 0.0345,
+      "best_epoch": 4,
+      "train_seconds": 332.4
+    },
+    "focal_loss": {
+      "val_macro_f1": 0.5663,
+      "val_weighted_f1": 0.7014,
+      "val_accuracy": 0.6993,
+      "val_balanced_accuracy": 0.5907,
+      "val_mcc": 0.6397,
+      "val_ece_cal": 0.0294,
+      "best_epoch": 3,
+      "train_seconds": 332.5
+    },
+    "weighted_sampler_ce": {
+      "val_macro_f1": 0.5485,
+      "val_weighted_f1": 0.6972,
+      "val_accuracy": 0.6926,
+      "val_balanced_accuracy": 0.5881,
+      "val_mcc": 0.6332,
+      "val_ece_cal": 0.0333,
+      "best_epoch": 3,
+      "train_seconds": 342.7
+    }
+  },
+  "ft_strategies": {
+    "full_ft": {
+      "val_macro_f1": 0.5663,
+      "val_weighted_f1": 0.7014,
+      "val_accuracy": 0.6993,
+      "val_balanced_accuracy": 0.5907,
+      "val_mcc": 0.6397,
+      "val_ece_cal": 0.0294,
+      "best_epoch": 3,
+      "train_seconds": 332.5,
+      "ft_mode": "full"
+    },
+    "lora_r16": {
+      "ft_mode": "lora",
+      "trainable_params": 2691088,
+      "total_params": 146344736,
+      "trainable_pct": 1.84,
+      "val_macro_f1": 0.5602,
+      "val_weighted_f1": 0.6894,
+      "val_accuracy": 0.6864,
+      "val_mcc": 0.6257,
+      "best_epoch": 4,
+      "train_seconds": 507.9
+    },
+    "gradual_unfreeze": {
+      "ft_mode": "gradual_unfreeze",
+      "trainable_params": 143653648,
+      "total_params": 143653648,
+      "trainable_pct": 100.0,
+      "val_macro_f1": 0.5679,
+      "val_weighted_f1": 0.7014,
+      "val_accuracy": 0.699,
+      "val_mcc": 0.6393,
+      "best_epoch": 5,
+      "train_seconds": 341.0
+    },
+    "freeze_bottom_6": {
+      "ft_mode": "freeze_bottom_6",
+      "trainable_params": 143653648,
+      "total_params": 143653648,
+      "trainable_pct": 100.0,
+      "val_macro_f1": 0.567,
+      "val_weighted_f1": 0.695,
+      "val_accuracy": 0.6923,
+      "val_mcc": 0.6313,
+      "best_epoch": 5,
+      "train_seconds": 264.8
+    }
+  },
+  "dapt_mlm": {
+    "vanilla_saudibert_val_macro_f1": 0.5663,
+    "dapt_saudibert_val_macro_f1": 0.5653,
+    "delta_macro_f1": -0.001,
+    "dapt_helped": false,
+    "dapt_val_weighted_f1": 0.7037,
+    "dapt_val_accuracy": 0.7006,
+    "dapt_checkpoint_dir": "/content/yemeni-sentiment-ai/experiments/checkpoints/saudibert_yemeni_dapt_mlm"
+  },
+  "selected_loss_strategy": "focal_loss"
+}
