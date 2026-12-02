@@ -13,8 +13,11 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
+
+from huggingface_hub import HfApi
 
 import matplotlib
 matplotlib.use("Agg")
@@ -61,6 +64,34 @@ def _save_json(path: Path, data: Any) -> None:
 
 def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _get_hf_username() -> str:
+    try:
+        return HfApi().whoami().get("name", "YOUR_HF_USERNAME")
+    except Exception:
+        return "YOUR_HF_USERNAME"
+
+
+def git_commit_and_push(message: str) -> None:
+    """Safely commit lightweight experiment metrics, reports, and configs and push to origin main."""
+    try:
+        subprocess.run(
+            ["git", "add", "reports/", "experiments/metrics/", "models/release_manifest.json", "models/upload_results.json", "README.md"],
+            cwd=str(PROJECT_ROOT),
+            check=False,
+        )
+        # Also add Model Cards & metadata inside models/* (excluding heavy weights ignored by .gitignore)
+        for pat in ("models/*/README.md", "models/*/*.json"):
+            for f in PROJECT_ROOT.glob(pat):
+                subprocess.run(["git", "add", str(f)], cwd=str(PROJECT_ROOT), check=False)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(PROJECT_ROOT))
+        if diff.returncode != 0:
+            subprocess.run(["git", "commit", "-m", message], cwd=str(PROJECT_ROOT), check=True)
+            subprocess.run(["git", "push", "origin", "main"], cwd=str(PROJECT_ROOT), check=True)
+            print(f"[GIT SYNC] Committed & pushed: {message}")
+    except Exception as e:
+        print(f"[GIT SYNC WARN] {e}")
 
 
 def stage_prep_ablation() -> dict[str, Any]:
@@ -622,8 +653,9 @@ def stage_ensemble_and_final_eval() -> dict[str, Any]:
             "test_metrics_calibrated": {k: v for k, v in s_sum["test_metrics_calibrated"].items() if k != "confusion_matrix"},
         })
 
+        hf_user = _get_hf_username()
         card = build_bilingual_model_card(
-            repo_id=f"YOUR_HF_USERNAME/{repo_name}",
+            repo_id=f"{hf_user}/{repo_name}",
             model_short_name=repo_name,
             base_model=base_id,
             base_license=base_lic,
@@ -696,8 +728,9 @@ def stage_ensemble_and_final_eval() -> dict[str, Any]:
         "test_metrics": {k: v for k, v in best_ens_entry["test_metrics"].items() if k != "confusion_matrix"},
     }
     _save_json(ens_dir / "ensemble_config.json", ens_cfg_payload)
+    hf_user = _get_hf_username()
     ens_card = build_bilingual_model_card(
-        repo_id="YOUR_HF_USERNAME/yemeni-sentiment-ensemble",
+        repo_id=f"{hf_user}/yemeni-sentiment-ensemble",
         model_short_name="yemeni-sentiment-ensemble",
         base_model=" + ".join([m["base_model"] for m in ens_members]),
         base_license="cc-by-nc-4.0 (inherits strictest member license)",
@@ -739,21 +772,40 @@ def main() -> None:
         "--stage",
         type=str,
         default="all",
-        choices=["prep_ablation", "hpo", "advanced_ft", "benchmark", "ensemble_and_eval", "all"],
+        choices=["prep_ablation", "hpo", "advanced_ft", "benchmark", "ensemble_and_eval", "remaining", "all"],
     )
-    p.add_argument("--hpo_trials", type=int, default=8)
+    p.add_argument("--hpo_trials", type=int, default=6)
+    p.add_argument("--auto_push", action="store_true", help="Automatically commit & push after each stage")
     args = p.parse_args()
 
     if args.stage in ("prep_ablation", "all"):
-        stage_prep_ablation()
-    if args.stage in ("hpo", "all"):
-        stage_hpo(n_trials=args.hpo_trials)
-    if args.stage in ("advanced_ft", "all"):
-        stage_advanced_ft()
-    if args.stage in ("benchmark", "all"):
-        stage_benchmark()
-    if args.stage in ("ensemble_and_eval", "all"):
-        stage_ensemble_and_final_eval()
+        res = stage_prep_ablation()
+        if args.auto_push:
+            git_commit_and_push(
+                f"Phase 6.1-6.2: Preprocessing & length ablations complete (winner={res['selected_preprocessing']}, maxlen={res['selected_max_length']})"
+            )
+    if args.stage in ("hpo", "remaining", "all"):
+        res = stage_hpo(n_trials=args.hpo_trials)
+        if args.auto_push:
+            git_commit_and_push(
+                f"Phase 6.3: Optuna HPO complete ({args.hpo_trials} trials, best_val_macro_f1={res['best_val_macro_f1']:.4f})"
+            )
+    if args.stage in ("advanced_ft", "remaining", "all"):
+        res = stage_advanced_ft()
+        if args.auto_push:
+            git_commit_and_push(
+                f"Phase 8: Advanced FT ablations (loss={res['selected_loss_strategy']}, LoRA/Freezing/DAPT-MLM) complete"
+            )
+    if args.stage in ("benchmark", "remaining", "all"):
+        res = stage_benchmark()
+        if args.auto_push:
+            git_commit_and_push("Phase 7: Fair 4-model x 3-seed benchmark complete on isolated Test set")
+    if args.stage in ("ensemble_and_eval", "remaining", "all"):
+        res = stage_ensemble_and_final_eval()
+        if args.auto_push:
+            git_commit_and_push(
+                f"Phases 9-13: Ensemble ({res['best_ensemble_test_macro_f1']:.4f}) vs Best Single ({res['best_single_test_macro_f1']:.4f}), Error Analysis & Model Packaging complete"
+            )
 
 
 if __name__ == "__main__":
