@@ -30,9 +30,10 @@ PYTHONPATH=. python3 -m src.upload
 
 # Generate Final Comprehensive Research Report (18 questions) & Project README with real metrics & HF URLs
 PYTHONPATH=. python3 -m src.generate_final_report
+PYTHONPATH=. python3 -m src.update_docs
 
 # Final GitHub sync
-git add README.md reports/ experiments/metrics/ models/release_manifest.json models/upload_results.json models/*/README.md models/*/*.json || true
+git add README.md docs/ reports/ experiments/metrics/ models/release_manifest.json models/upload_results.json models/*/README.md models/*/*.json || true
 if ! git diff --cached --quiet; then
   git commit -m "Phases 13-17: Final research report, live Yemeni inference verification, full pytest pass, and Hugging Face Hub release"
   git push origin main
