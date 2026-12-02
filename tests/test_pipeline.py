@@ -121,3 +121,32 @@ class TestInferenceAndReload:
             clf.predict("")
         with pytest.raises(ValueError):
             clf.predict("    ")
+
+    @pytest.mark.skipif(not (MODELS_DIR / "best_single_model" / "config.json").exists(), reason="Final model not packaged yet")
+    def test_tokenization_and_model_save_reload_consistency(self, tmp_path: Path) -> None:
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        src_dir = MODELS_DIR / "best_single_model"
+        tok = AutoTokenizer.from_pretrained(src_dir)
+        mdl = AutoModelForSequenceClassification.from_pretrained(src_dir).eval()
+
+        sample = "ما نشتي هذا الكلام الفاضي كله كذب يا جماعة"
+        enc = tok(sample, return_tensors="pt", truncation=True, max_length=128)
+        assert enc["input_ids"].shape[1] > 3
+        with torch.no_grad():
+            logits_orig = mdl(**enc).logits
+
+        # Save to temporary directory and reload to verify exact serialization parity
+        reload_dir = tmp_path / "reloaded_model"
+        mdl.save_pretrained(reload_dir)
+        tok.save_pretrained(reload_dir)
+
+        tok2 = AutoTokenizer.from_pretrained(reload_dir)
+        mdl2 = AutoModelForSequenceClassification.from_pretrained(reload_dir).eval()
+        enc2 = tok2(sample, return_tensors="pt", truncation=True, max_length=128)
+        with torch.no_grad():
+            logits_reloaded = mdl2(**enc2).logits
+
+        assert torch.allclose(logits_orig, logits_reloaded, atol=1e-5)
+        assert mdl2.config.id2label == mdl.config.id2label

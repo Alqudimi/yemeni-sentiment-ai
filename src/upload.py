@@ -123,6 +123,9 @@ pipeline_tag: text-classification
 |---|---:|---:|---:|---:|
 {per_class_rows}
 
+### Confusion Matrix
+![Confusion Matrix](confusion_matrix.png)
+
 ## Training Hyperparameters / إعدادات التدريب
 
 ```json

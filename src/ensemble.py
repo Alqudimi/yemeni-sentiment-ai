@@ -175,18 +175,31 @@ def evaluate_ensemble_suite(
                 "ece_cal": round(tm["ece"], 4),
             }
 
-    # Optimize weights STRICTLY on Validation
+    # Optimize weights STRICTLY on Validation + 5-fold Out-of-Fold (OOF) nested CV on Validation
     w_f1_raw, _ = optimize_ensemble_weights_on_val(val_probs_raw_list, val_y)
     w_f1_cal, _ = optimize_ensemble_weights_on_val(val_probs_cal_list, val_y)
     w_nll_cal = optimize_nll_weights_on_val(val_probs_cal_list, val_y)
 
+    # 5-fold OOF nested cross-validated ensemble weights on Validation (prevents even val-split weight overfitting)
+    from sklearn.model_selection import StratifiedKFold
+    skf_oof = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    oof_val_probs = np.zeros_like(val_probs_cal_list[0], dtype=np.float64)
+    oof_fold_weights = []
+    for tr_i, va_i in skf_oof.split(np.zeros(len(val_y)), val_y):
+        wf = optimize_nll_weights_on_val([p[tr_i] for p in val_probs_cal_list], val_y[tr_i])
+        oof_fold_weights.append(wf)
+        oof_val_probs[va_i] = weighted_probability_blend([p[va_i] for p in val_probs_cal_list], wf)
+    w_oof_mean = np.mean(oof_fold_weights, axis=0)
+    w_oof_mean = w_oof_mean / w_oof_mean.sum()
+
     methods_val = {
         "hard_voting": (hard_voting_probs(val_probs_cal_list), np.ones(len(run_names)) / len(run_names)),
         "soft_voting_uncalibrated": (weighted_probability_blend(val_probs_raw_list, np.ones(len(run_names))), np.ones(len(run_names)) / len(run_names)),
-        "soft_voting_calibrated": (weighted_probability_blend(val_probs_cal_list, np.ones(len(run_names))), np.ones(len(run_names)) / len(run_names)),
+        "probability_averaging_calibrated": (weighted_probability_blend(val_probs_cal_list, np.ones(len(run_names))), np.ones(len(run_names)) / len(run_names)),
         "weighted_soft_f1_uncalibrated": (weighted_probability_blend(val_probs_raw_list, w_f1_raw), w_f1_raw),
         "weighted_soft_f1_calibrated": (weighted_probability_blend(val_probs_cal_list, w_f1_cal), w_f1_cal),
         "weighted_soft_nll_calibrated": (weighted_probability_blend(val_probs_cal_list, w_nll_cal), w_nll_cal),
+        "oof_cv_weighted_calibrated": (oof_val_probs, w_oof_mean),
     }
 
     methods_test = {}
@@ -194,10 +207,11 @@ def evaluate_ensemble_suite(
         methods_test = {
             "hard_voting": hard_voting_probs(test_probs_cal_list),
             "soft_voting_uncalibrated": weighted_probability_blend(test_probs_raw_list, np.ones(len(run_names))),
-            "soft_voting_calibrated": weighted_probability_blend(test_probs_cal_list, np.ones(len(run_names))),
+            "probability_averaging_calibrated": weighted_probability_blend(test_probs_cal_list, np.ones(len(run_names))),
             "weighted_soft_f1_uncalibrated": weighted_probability_blend(test_probs_raw_list, w_f1_raw),
             "weighted_soft_f1_calibrated": weighted_probability_blend(test_probs_cal_list, w_f1_cal),
             "weighted_soft_nll_calibrated": weighted_probability_blend(test_probs_cal_list, w_nll_cal),
+            "oof_cv_weighted_calibrated": weighted_probability_blend(test_probs_cal_list, w_oof_mean),
         }
 
     results: dict[str, Any] = {

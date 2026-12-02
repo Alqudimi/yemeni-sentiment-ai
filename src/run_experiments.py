@@ -652,6 +652,11 @@ def stage_ensemble_and_final_eval() -> dict[str, Any]:
             "val_metrics_calibrated": s_sum["val_metrics_calibrated"],
             "test_metrics_calibrated": {k: v for k, v in s_sum["test_metrics_calibrated"].items() if k != "confusion_matrix"},
         })
+        plot_confusion_matrix(
+            s_sum["test_metrics_calibrated"]["confusion_matrix"],
+            dst_dir / "confusion_matrix.png",
+            title=f"Test Confusion Matrix — {repo_name}",
+        )
 
         hf_user = _get_hf_username()
         card = build_bilingual_model_card(
@@ -728,6 +733,7 @@ def stage_ensemble_and_final_eval() -> dict[str, Any]:
         "test_metrics": {k: v for k, v in best_ens_entry["test_metrics"].items() if k != "confusion_matrix"},
     }
     _save_json(ens_dir / "ensemble_config.json", ens_cfg_payload)
+    shutil.copy2(FINAL_REPORT_DIR / "cm_best_ensemble.png", ens_dir / "confusion_matrix.png")
     hf_user = _get_hf_username()
     ens_card = build_bilingual_model_card(
         repo_id=f"{hf_user}/yemeni-sentiment-ensemble",
