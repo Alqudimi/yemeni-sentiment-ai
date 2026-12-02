@@ -84,6 +84,7 @@ class TrainConfig:
     resume: str = "auto"  # none | auto | last
     save_best_hf_model: bool = True
     train_subset_frac: float = 1.0  # < 1.0 only if explicitly used for fast smoke tests
+    stop_after_epoch: int | None = None  # For testing exact checkpoint resumption after N epochs
 
 
 def set_all_seeds(seed: int) -> None:
@@ -206,7 +207,7 @@ def build_llrd_optimizer_grouped_parameters(
             continue
         wd = 0.0 if any(nd in name for nd in no_decay) else weight_decay
 
-        if any(k in name for k in ("classifier", "score", "out_proj")):
+        if any(k in name for k in ("classifier", "pooler", "score", "out_proj")):
             lr = base_lr * head_lr_mult
         elif "embeddings" in name:
             lr = base_lr * (llrd_decay ** (num_layers + 1))
@@ -587,6 +588,10 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
             },
             last_ckpt_path,
         )
+
+        if cfg.stop_after_epoch is not None and (epoch + 1) >= cfg.stop_after_epoch:
+            print(f"  [SIMULATED INTERRUPT] Stopping cleanly after epoch {epoch + 1} with checkpoint saved at {last_ckpt_path}.")
+            return {"interrupted_at_epoch": epoch + 1, "checkpoint_path": str(last_ckpt_path), "history": history}
 
         if patience_counter >= cfg.early_stopping_patience:
             print(f"  [EARLY STOP] No val_macro_f1 improvement for {cfg.early_stopping_patience} epochs (best={best_val_macro_f1:.4f} at epoch {best_epoch}).")
