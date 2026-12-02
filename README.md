@@ -58,23 +58,27 @@ flowchart LR
 
 ---
 
-## 🚀 Quick Start & Reproducibility
+## 🚀 Quick Start & Reproducibility (Managed with `uv`)
 
 ```bash
 git clone https://github.com/Alqudimi/yemeni-sentiment-ai.git
 cd yemeni-sentiment-ai
-pip install -r requirements.txt
+
+# Install & lock exact environment reproducibly via uv (recommended)
+uv sync
 
 # 1. Run full reproducible pipeline (Phases 1-17)
-python3 run_pipeline.py --stage all
+uv run python run_pipeline.py --stage all
 
 # 2. Run single-model or ensemble inference on Yemeni Arabic text
-python3 -m src.inference --mode single --text "الله يسعدكم والله شغل يرفع الراس كفو يا أهل اليمن"
-python3 -m src.inference --mode ensemble --text "ما نشتي هذا الكلام الفاضي كله كذب"
+uv run python -m src.inference --mode single --text "الله يسعدكم والله شغل يرفع الراس كفو يا أهل اليمن"
+uv run python -m src.inference --mode ensemble --text "ما نشتي هذا الكلام الفاضي كله كذب"
 
 # 3. Run automated verification suite (preprocessing, calibration, zero-leakage splits, save/reload)
-PYTHONPATH=. pytest -v tests/test_pipeline.py
+uv run pytest -v tests/test_pipeline.py
 ```
+
+> **Colab / Pip fallback**: `uv pip install -r requirements.txt` (or `pip install -r requirements.txt`).
 
 ### Using with Hugging Face `pipeline`
 ```python

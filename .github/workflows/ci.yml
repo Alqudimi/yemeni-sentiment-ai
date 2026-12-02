@@ -1,4 +1,4 @@
-name: Yemeni Sentiment AI CI
+name: Yemeni Sentiment AI CI (uv)
 
 on:
   push:
@@ -11,14 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.11"
-      - name: Install lightweight test dependencies
+          enable-cache: true
+      - name: Set up Python via uv
+        run: uv python install 3.11
+      - name: Run lightweight unit test suite via uv
         run: |
-          pip install --upgrade pip
-          pip install pytest numpy pandas scipy scikit-learn matplotlib seaborn arabic-reshaper python-bidi pyyaml
-      - name: Run unit test suite (preprocessing, calibration, metrics)
-        run: |
-          PYTHONPATH=. pytest -v tests/test_pipeline.py
+          uv run --python 3.11 --with pytest --with numpy --with pandas --with scipy --with scikit-learn --with matplotlib --with seaborn --with arabic-reshaper --with python-bidi --with pyyaml pytest -v tests/test_pipeline.py

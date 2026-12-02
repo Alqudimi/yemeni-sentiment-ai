@@ -318,24 +318,25 @@ End-to-end research & engineering pipeline for **16-class Yemeni Arabic dialect 
 ])}
 | **Ensemble (`{best_ens_method}`)** | **{best_ens_test.get('macro_f1', 0):.4f}** | **{best_ens_test.get('weighted_f1', 0):.4f}** | **{best_ens_test.get('accuracy', 0):.4f}** | **{best_ens_test.get('mcc', 0):.4f}** | **{best_ens_test.get('any_label_accuracy', 0):.4f}** | **{best_ens_test.get('ece', 0):.4f}** |
 
-## Quick Start
+## Quick Start (Managed with `uv`)
 
 ```bash
-pip install -r requirements.txt
+# Install exact reproducible environment with uv
+uv sync
 
 # 1. Run full reproducible pipeline
-python3 run_pipeline.py --stage all
+uv run python run_pipeline.py --stage all
 
 # 2. Run inference (single best model or ensemble)
-python3 -m src.inference --mode single --text "الله يسعدكم والله شغل يرفع الراس كفو يا أهل اليمن"
-python3 -m src.inference --mode ensemble --text "ما نشتي هذا الكلام الفاضي كله كذب"
+uv run python -m src.inference --mode single --text "الله يسعدكم والله شغل يرفع الراس كفو يا أهل اليمن"
+uv run python -m src.inference --mode ensemble --text "ما نشتي هذا الكلام الفاضي كله كذب"
 
 # 3. Run automated verification tests
-PYTHONPATH=. pytest -v tests/test_pipeline.py
+uv run pytest -v tests/test_pipeline.py
 
 # 4. Publish packaged models to Hugging Face Hub (requires HF_TOKEN env var)
 export HF_TOKEN=hf_...
-python3 -m src.upload
+uv run python -m src.upload
 ```
 
 ## Full Research Report
