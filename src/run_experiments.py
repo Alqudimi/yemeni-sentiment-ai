@@ -352,12 +352,13 @@ def stage_advanced_ft() -> dict[str, Any]:
             "train_seconds": res["total_train_seconds"],
         }
 
-    # C. Domain-Adaptive MLM (Train-only Yemeni texts, 2 epochs, batch_size=128 + SDPA) -> Fine-Tune SaudiBERT-DAPT
+    # C. Domain-Adaptive MLM (Train-only Yemeni texts, 2 epochs, micro-bs=32 x accum=4 = eff 128 + SDPA)
     dapt_dir = run_dapt_mlm(
         base_model="faisalq/SaudiBERT",
         text_col=text_col,
         max_length=maxlen,
-        batch_size=128,
+        batch_size=32,
+        grad_accum_steps=4,
         epochs=2,
         lr=5e-5,
         seed=42,

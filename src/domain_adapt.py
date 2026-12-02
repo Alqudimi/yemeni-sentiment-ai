@@ -50,6 +50,7 @@ def run_dapt_mlm(
     output_dir: str | Path = PROJECT_ROOT / "experiments" / "checkpoints" / "saudibert_yemeni_dapt_mlm",
     max_length: int = 128,
     batch_size: int = 32,
+    grad_accum_steps: int = 4,
     epochs: int = 2,
     lr: float = 5e-5,
     mlm_prob: float = 0.15,
@@ -94,7 +95,7 @@ def run_dapt_mlm(
     )
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01, fused=device.type == "cuda")
-    total_steps = len(loader) * epochs
+    total_steps = math.ceil(len(loader) / grad_accum_steps) * epochs
     scheduler = get_cosine_schedule_with_warmup(optimizer, int(0.1 * total_steps), total_steps)
     scaler = torch.amp.GradScaler("cuda", enabled=use_fp16)
 
@@ -105,20 +106,22 @@ def run_dapt_mlm(
         ep_loss_t = torch.zeros(1, device=device)
         n_b = 0
         ep_t0 = time.perf_counter()
-        for batch in loader:
+        optimizer.zero_grad(set_to_none=True)
+        for step, batch in enumerate(loader, 1):
             batch = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
-            optimizer.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", enabled=use_fp16):
                 out = model(**batch)
-                loss = out.loss
+                loss = out.loss / grad_accum_steps
             scaler.scale(loss).backward()
-            scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            scaler.step(optimizer)
-            scaler.update()
-            scheduler.step()
-            ep_loss_t += loss.detach()
+            ep_loss_t += loss.detach() * grad_accum_steps
             n_b += 1
+            if step % grad_accum_steps == 0 or step == len(loader):
+                scaler.unscale_(optimizer)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                scaler.step(optimizer)
+                scaler.update()
+                scheduler.step()
+                optimizer.zero_grad(set_to_none=True)
         avg_loss = float(ep_loss_t.item()) / max(n_b, 1)
         ppl = math.exp(min(avg_loss, 20.0))
         ep_s = time.perf_counter() - ep_t0

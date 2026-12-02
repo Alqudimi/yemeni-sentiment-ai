@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 cd /content/yemeni-sentiment-ai
 
 WAIT_PID="${1:-}"
