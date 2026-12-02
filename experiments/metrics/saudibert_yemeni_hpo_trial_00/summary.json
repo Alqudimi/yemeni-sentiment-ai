@@ -1,0 +1,333 @@
+{
+  "config": {
+    "run_name": "saudibert_yemeni_hpo_trial_00",
+    "model_name": "faisalq/SaudiBERT",
+    "text_col": "text_conservative",
+    "max_length": 128,
+    "batch_size": 64,
+    "eval_batch_size": 256,
+    "grad_accum_steps": 2,
+    "learning_rate": 2.440245652278115e-05,
+    "head_lr_mult": 5.0,
+    "llrd_decay": 0.95,
+    "weight_decay": 0.06978211022792681,
+    "warmup_ratio": 0.12319939418114051,
+    "scheduler": "cosine",
+    "max_epochs": 4,
+    "early_stopping_patience": 2,
+    "max_grad_norm": 1.0,
+    "dropout": 0.1,
+    "loss_type": "label_smoothing",
+    "label_smoothing": 0.05,
+    "focal_gamma": 2.0,
+    "class_weight_power": 0.0,
+    "use_weighted_sampler": false,
+    "ft_mode": "full",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.1,
+    "gradient_checkpointing": false,
+    "seed": 42,
+    "fp16": true,
+    "eval_test": false,
+    "resume": "auto",
+    "save_best_hf_model": false,
+    "save_resume_ckpt": false,
+    "train_subset_frac": 1.0,
+    "stop_after_epoch": null
+  },
+  "total_params": 143653648,
+  "trainable_params": 143653648,
+  "best_epoch": 4,
+  "best_val_macro_f1": 0.5350088565120871,
+  "temperature": 1.0718,
+  "total_train_seconds": 305.6,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4487,
+      "val_macro_f1": 0.4817,
+      "val_weighted_f1": 0.6841,
+      "val_accuracy": 0.6947,
+      "val_balanced_accuracy": 0.4655,
+      "val_mcc": 0.6264,
+      "val_any_label_accuracy": 0.7565,
+      "val_nll": 0.917,
+      "val_ece": 0.0272,
+      "epoch_seconds": 77.7
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.018,
+      "val_macro_f1": 0.5181,
+      "val_weighted_f1": 0.6934,
+      "val_accuracy": 0.7038,
+      "val_balanced_accuracy": 0.4889,
+      "val_mcc": 0.638,
+      "val_any_label_accuracy": 0.7716,
+      "val_nll": 0.8853,
+      "val_ece": 0.0327,
+      "epoch_seconds": 76.7
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8761,
+      "val_macro_f1": 0.5338,
+      "val_weighted_f1": 0.7052,
+      "val_accuracy": 0.7133,
+      "val_balanced_accuracy": 0.512,
+      "val_mcc": 0.6498,
+      "val_any_label_accuracy": 0.7764,
+      "val_nll": 0.8797,
+      "val_ece": 0.0532,
+      "epoch_seconds": 75.9
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.8016,
+      "val_macro_f1": 0.535,
+      "val_weighted_f1": 0.7041,
+      "val_accuracy": 0.7088,
+      "val_balanced_accuracy": 0.52,
+      "val_mcc": 0.6453,
+      "val_any_label_accuracy": 0.774,
+      "val_nll": 0.8855,
+      "val_ece": 0.0602,
+      "epoch_seconds": 75.3
+    }
+  ],
+  "val_metrics_raw": {
+    "accuracy": 0.708786231884058,
+    "balanced_accuracy": 0.5200372456340836,
+    "macro_precision": 0.5600247976259087,
+    "macro_recall": 0.5200372456340836,
+    "macro_f1": 0.5350088565120871,
+    "weighted_f1": 0.7040898485148185,
+    "mcc": 0.6452523003347683,
+    "nll": 0.8854641962720252,
+    "ece": 0.060159286729324774,
+    "brier_score": 0.41139659745760926,
+    "top2_accuracy": 0.8694142512077294,
+    "top3_accuracy": 0.9356884057971014,
+    "any_label_accuracy": 0.7740036231884058,
+    "roc_auc_ovr_macro": 0.9540257387518786,
+    "roc_auc_ovr_weighted": 0.9463330556017541,
+    "pr_auc_macro": 0.5836110725893323,
+    "pr_auc_weighted": 0.7723110316301299,
+    "per_class": {
+      "محايد": {
+        "precision": 0.7786,
+        "recall": 0.8047,
+        "f1": 0.7915,
+        "support": 2120
+      },
+      "غضب": {
+        "precision": 0.6761,
+        "recall": 0.767,
+        "f1": 0.7187,
+        "support": 1056
+      },
+      "حب/إعجاب": {
+        "precision": 0.8291,
+        "recall": 0.8362,
+        "f1": 0.8326,
+        "support": 934
+      },
+      "سخرية": {
+        "precision": 0.6227,
+        "recall": 0.5817,
+        "f1": 0.6015,
+        "support": 942
+      },
+      "كراهية/احتقار": {
+        "precision": 0.5479,
+        "recall": 0.5287,
+        "f1": 0.5381,
+        "support": 314
+      },
+      "فخر": {
+        "precision": 0.6543,
+        "recall": 0.6119,
+        "f1": 0.6324,
+        "support": 201
+      },
+      "أمل/تفاؤل": {
+        "precision": 0.6359,
+        "recall": 0.5955,
+        "f1": 0.615,
+        "support": 220
+      },
+      "خيبة أمل": {
+        "precision": 0.5504,
+        "recall": 0.4104,
+        "f1": 0.4702,
+        "support": 173
+      },
+      "حزن": {
+        "precision": 0.6621,
+        "recall": 0.6761,
+        "f1": 0.669,
+        "support": 142
+      },
+      "فرح": {
+        "precision": 0.6429,
+        "recall": 0.6188,
+        "f1": 0.6306,
+        "support": 160
+      },
+      "امتنان": {
+        "precision": 0.7652,
+        "recall": 0.8,
+        "f1": 0.7822,
+        "support": 110
+      },
+      "تعاطف": {
+        "precision": 0.5733,
+        "recall": 0.4216,
+        "f1": 0.4859,
+        "support": 102
+      },
+      "قلق": {
+        "precision": 0.3721,
+        "recall": 0.2857,
+        "f1": 0.3232,
+        "support": 56
+      },
+      "إحباط/يأس": {
+        "precision": 0.2927,
+        "recall": 0.2353,
+        "f1": 0.2609,
+        "support": 51
+      },
+      "دهشة": {
+        "precision": 0.3571,
+        "recall": 0.1471,
+        "f1": 0.2083,
+        "support": 34
+      },
+      "خوف": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9
+      }
+    }
+  },
+  "val_metrics_calibrated": {
+    "accuracy": 0.708786231884058,
+    "balanced_accuracy": 0.5200372456340836,
+    "macro_precision": 0.5600247976259087,
+    "macro_recall": 0.5200372456340836,
+    "macro_f1": 0.5350088565120871,
+    "weighted_f1": 0.7040898485148185,
+    "mcc": 0.6452523003347683,
+    "nll": 0.8817597477918058,
+    "ece": 0.037123834936250565,
+    "brier_score": 0.40767518144835896,
+    "top2_accuracy": 0.8694142512077294,
+    "top3_accuracy": 0.9356884057971014,
+    "any_label_accuracy": 0.7740036231884058,
+    "roc_auc_ovr_macro": 0.954353346900152,
+    "roc_auc_ovr_weighted": 0.9464688606858904,
+    "pr_auc_macro": 0.5839156792609399,
+    "pr_auc_weighted": 0.7725734304041829,
+    "per_class": {
+      "محايد": {
+        "precision": 0.7786,
+        "recall": 0.8047,
+        "f1": 0.7915,
+        "support": 2120
+      },
+      "غضب": {
+        "precision": 0.6761,
+        "recall": 0.767,
+        "f1": 0.7187,
+        "support": 1056
+      },
+      "حب/إعجاب": {
+        "precision": 0.8291,
+        "recall": 0.8362,
+        "f1": 0.8326,
+        "support": 934
+      },
+      "سخرية": {
+        "precision": 0.6227,
+        "recall": 0.5817,
+        "f1": 0.6015,
+        "support": 942
+      },
+      "كراهية/احتقار": {
+        "precision": 0.5479,
+        "recall": 0.5287,
+        "f1": 0.5381,
+        "support": 314
+      },
+      "فخر": {
+        "precision": 0.6543,
+        "recall": 0.6119,
+        "f1": 0.6324,
+        "support": 201
+      },
+      "أمل/تفاؤل": {
+        "precision": 0.6359,
+        "recall": 0.5955,
+        "f1": 0.615,
+        "support": 220
+      },
+      "خيبة أمل": {
+        "precision": 0.5504,
+        "recall": 0.4104,
+        "f1": 0.4702,
+        "support": 173
+      },
+      "حزن": {
+        "precision": 0.6621,
+        "recall": 0.6761,
+        "f1": 0.669,
+        "support": 142
+      },
+      "فرح": {
+        "precision": 0.6429,
+        "recall": 0.6188,
+        "f1": 0.6306,
+        "support": 160
+      },
+      "امتنان": {
+        "precision": 0.7652,
+        "recall": 0.8,
+        "f1": 0.7822,
+        "support": 110
+      },
+      "تعاطف": {
+        "precision": 0.5733,
+        "recall": 0.4216,
+        "f1": 0.4859,
+        "support": 102
+      },
+      "قلق": {
+        "precision": 0.3721,
+        "recall": 0.2857,
+        "f1": 0.3232,
+        "support": 56
+      },
+      "إحباط/يأس": {
+        "precision": 0.2927,
+        "recall": 0.2353,
+        "f1": 0.2609,
+        "support": 51
+      },
+      "دهشة": {
+        "precision": 0.3571,
+        "recall": 0.1471,
+        "f1": 0.2083,
+        "support": 34
+      },
+      "خوف": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9
+      }
+    }
+  }
+}

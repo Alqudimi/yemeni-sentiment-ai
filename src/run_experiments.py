@@ -74,17 +74,24 @@ def _get_hf_username() -> str:
 
 
 def git_commit_and_push(message: str) -> None:
-    """Safely commit lightweight experiment metrics, reports, and configs and push to origin main."""
+    """Safely refresh docs/, commit existing lightweight artifacts, and push to origin main."""
     try:
-        subprocess.run(
-            ["git", "add", "reports/", "experiments/metrics/", "models/release_manifest.json", "models/upload_results.json", "README.md"],
-            cwd=str(PROJECT_ROOT),
-            check=False,
-        )
-        # Also add Model Cards & metadata inside models/* (excluding heavy weights ignored by .gitignore)
-        for pat in ("models/*/README.md", "models/*/*.json"):
+        from src.update_docs import update_all_docs
+        update_all_docs()
+        candidates = [
+            "docs",
+            "reports",
+            "experiments/metrics",
+            "models/release_manifest.json",
+            "models/upload_results.json",
+            "README.md",
+        ]
+        existing = [p for p in candidates if (PROJECT_ROOT / p).exists()]
+        for pat in ("models/*/README.md", "models/*/*.json", "models/*/confusion_matrix.png"):
             for f in PROJECT_ROOT.glob(pat):
-                subprocess.run(["git", "add", str(f)], cwd=str(PROJECT_ROOT), check=False)
+                existing.append(str(f.relative_to(PROJECT_ROOT)))
+        if existing:
+            subprocess.run(["git", "add", *existing], cwd=str(PROJECT_ROOT), check=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(PROJECT_ROOT))
         if diff.returncode != 0:
             subprocess.run(["git", "commit", "-m", message], cwd=str(PROJECT_ROOT), check=True)
@@ -274,7 +281,7 @@ def stage_advanced_ft() -> dict[str, Any]:
             weight_decay=wd,
             warmup_ratio=warmup,
             scheduler=sched,
-            max_epochs=5,
+            max_epochs=4,
             early_stopping_patience=2,
             dropout=dropout,
             seed=42,
@@ -345,12 +352,12 @@ def stage_advanced_ft() -> dict[str, Any]:
             "train_seconds": res["total_train_seconds"],
         }
 
-    # C. Domain-Adaptive MLM (Train-only Yemeni texts, 2 epochs) -> Fine-Tune SaudiBERT-DAPT
+    # C. Domain-Adaptive MLM (Train-only Yemeni texts, 2 epochs, batch_size=128 + SDPA) -> Fine-Tune SaudiBERT-DAPT
     dapt_dir = run_dapt_mlm(
         base_model="faisalq/SaudiBERT",
         text_col=text_col,
         max_length=maxlen,
-        batch_size=32,
+        batch_size=128,
         epochs=2,
         lr=5e-5,
         seed=42,
@@ -368,7 +375,7 @@ def stage_advanced_ft() -> dict[str, Any]:
         weight_decay=wd,
         warmup_ratio=warmup,
         scheduler=sched,
-        max_epochs=5,
+        max_epochs=4,
         early_stopping_patience=2,
         dropout=dropout,
         seed=42,
@@ -449,12 +456,13 @@ def stage_benchmark(seeds: list[int] = [42, 102, 2026]) -> dict[str, Any]:
                 weight_decay=wd,
                 warmup_ratio=warmup,
                 scheduler=sched,
-                max_epochs=5,
+                max_epochs=4,
                 early_stopping_patience=2,
                 dropout=dropout,
                 seed=s,
                 eval_test=True,  # Isolated test evaluation of locked best-val checkpoint
                 save_best_hf_model=True,
+                save_resume_ckpt=True,
                 **loss_extra,
             )
             res = train_and_evaluate(cfg)

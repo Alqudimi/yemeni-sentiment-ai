@@ -1,0 +1,129 @@
+{
+  "study_name": "saudibert_yemeni_hpo",
+  "model_name": "faisalq/SaudiBERT",
+  "text_col": "text_conservative",
+  "max_length": 128,
+  "best_trial": 4,
+  "best_val_macro_f1": 0.5741,
+  "best_params": {
+    "learning_rate": 4.603793800818603e-05,
+    "weight_decay": 0.02815112362639983,
+    "warmup_ratio": 0.08308980248526492,
+    "dropout": 0.2,
+    "llrd_decay": 1.0,
+    "head_lr_mult": 5.0,
+    "scheduler": "cosine",
+    "batch_size": 64,
+    "loss_type": "cross_entropy"
+  },
+  "all_trials_ranked": [
+    {
+      "trial": 4,
+      "val_macro_f1": 0.5741,
+      "val_weighted_f1": 0.7019,
+      "val_accuracy": 0.7027,
+      "best_epoch": 4,
+      "params": {
+        "learning_rate": 4.603793800818603e-05,
+        "weight_decay": 0.02815112362639983,
+        "warmup_ratio": 0.08308980248526492,
+        "dropout": 0.2,
+        "llrd_decay": 1.0,
+        "head_lr_mult": 5.0,
+        "scheduler": "cosine",
+        "batch_size": 64,
+        "loss_type": "cross_entropy"
+      }
+    },
+    {
+      "trial": 2,
+      "val_macro_f1": 0.5721,
+      "val_weighted_f1": 0.6927,
+      "val_accuracy": 0.6901,
+      "best_epoch": 4,
+      "params": {
+        "learning_rate": 1.7577372176149028e-05,
+        "weight_decay": 0.0197343313857243,
+        "warmup_ratio": 0.05343885211152184,
+        "dropout": 0.1,
+        "llrd_decay": 1.0,
+        "head_lr_mult": 3.0,
+        "scheduler": "cosine",
+        "batch_size": 128,
+        "loss_type": "focal"
+      }
+    },
+    {
+      "trial": 1,
+      "val_macro_f1": 0.5647,
+      "val_weighted_f1": 0.6941,
+      "val_accuracy": 0.6896,
+      "best_epoch": 3,
+      "params": {
+        "learning_rate": 3.3215620292217967e-05,
+        "weight_decay": 0.007361009011511541,
+        "warmup_ratio": 0.07921446485352182,
+        "dropout": 0.2,
+        "llrd_decay": 1.0,
+        "head_lr_mult": 3.0,
+        "scheduler": "linear",
+        "batch_size": 64,
+        "loss_type": "weighted_ce"
+      }
+    },
+    {
+      "trial": 5,
+      "val_macro_f1": 0.5589,
+      "val_weighted_f1": 0.6886,
+      "val_accuracy": 0.6864,
+      "best_epoch": 3,
+      "params": {
+        "learning_rate": 1.562520955839882e-05,
+        "weight_decay": 0.029193387887401178,
+        "warmup_ratio": 0.08143559810763266,
+        "dropout": 0.15,
+        "llrd_decay": 0.95,
+        "head_lr_mult": 3.0,
+        "scheduler": "cosine",
+        "batch_size": 128,
+        "loss_type": "weighted_ce"
+      }
+    },
+    {
+      "trial": 0,
+      "val_macro_f1": 0.535,
+      "val_weighted_f1": 0.7041,
+      "val_accuracy": 0.7088,
+      "best_epoch": 4,
+      "params": {
+        "learning_rate": 2.440245652278115e-05,
+        "weight_decay": 0.06978211022792681,
+        "warmup_ratio": 0.12319939418114051,
+        "dropout": 0.1,
+        "llrd_decay": 0.95,
+        "head_lr_mult": 5.0,
+        "scheduler": "cosine",
+        "batch_size": 128,
+        "loss_type": "label_smoothing"
+      }
+    },
+    {
+      "trial": 3,
+      "val_macro_f1": 0.5218,
+      "val_weighted_f1": 0.6977,
+      "val_accuracy": 0.7035,
+      "best_epoch": 4,
+      "params": {
+        "learning_rate": 2.485482726747165e-05,
+        "weight_decay": 0.01060979019033453,
+        "warmup_ratio": 0.13287375091519293,
+        "dropout": 0.2,
+        "llrd_decay": 0.95,
+        "head_lr_mult": 1.0,
+        "scheduler": "linear",
+        "batch_size": 128,
+        "loss_type": "cross_entropy"
+      }
+    }
+  ]
+}

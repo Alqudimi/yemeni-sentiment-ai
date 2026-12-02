@@ -71,7 +71,10 @@ def run_dapt_mlm(
     print(f"[DAPT-MLM] Adapting {base_model} on {len(texts):,} TRAIN-ONLY Yemeni texts ({epochs} epochs)...")
 
     tokenizer = AutoTokenizer.from_pretrained(base_model)
-    model = AutoModelForMaskedLM.from_pretrained(base_model).to(device)
+    try:
+        model = AutoModelForMaskedLM.from_pretrained(base_model, attn_implementation="sdpa").to(device)
+    except Exception:
+        model = AutoModelForMaskedLM.from_pretrained(base_model).to(device)
 
     ds = MLMDataset(texts, tokenizer, max_length=max_length)
     collator = DataCollatorForLanguageModeling(
@@ -99,7 +102,7 @@ def run_dapt_mlm(
     t0 = time.perf_counter()
     for ep in range(epochs):
         model.train()
-        ep_loss = 0.0
+        ep_loss_t = torch.zeros(1, device=device)
         n_b = 0
         ep_t0 = time.perf_counter()
         for batch in loader:
@@ -114,9 +117,9 @@ def run_dapt_mlm(
             scaler.step(optimizer)
             scaler.update()
             scheduler.step()
-            ep_loss += float(loss.item())
+            ep_loss_t += loss.detach()
             n_b += 1
-        avg_loss = ep_loss / max(n_b, 1)
+        avg_loss = float(ep_loss_t.item()) / max(n_b, 1)
         ppl = math.exp(min(avg_loss, 20.0))
         ep_s = time.perf_counter() - ep_t0
         history.append({"epoch": ep + 1, "mlm_loss": round(avg_loss, 4), "perplexity": round(ppl, 2), "seconds": round(ep_s, 1)})

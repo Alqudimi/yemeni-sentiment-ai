@@ -48,6 +48,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SPLITS_DIR = PROJECT_ROOT / "data" / "splits"
 EXPERIMENTS_DIR = PROJECT_ROOT / "experiments"
 
+# Enable cuDNN autotuner and fast matmul kernels globally
+if torch.cuda.is_available():
+    torch.backends.cudnn.benchmark = True
+    torch.set_float32_matmul_precision("high")
+
+# In-RAM tokenization cache to avoid re-tokenizing 51k texts across repeated runs of the same model
+_DATASET_CACHE: dict[tuple[str, str, int, str, float, int], Any] = {}
+
 
 @dataclass
 class TrainConfig:
@@ -56,7 +64,7 @@ class TrainConfig:
     text_col: str = "text_conservative"
     max_length: int = 128
     batch_size: int = 64
-    eval_batch_size: int = 256
+    eval_batch_size: int = 512
     grad_accum_steps: int = 1
     learning_rate: float = 3.5e-5
     head_lr_mult: float = 5.0
@@ -146,14 +154,51 @@ class TokenizedSentimentDataset(Dataset):
         return item
 
 
+class FastTensorCollator:
+    """Zero-overhead PyTorch C++ tensor collator (replaces slow Python HF DataCollatorWithPadding)."""
+
+    def __init__(self, pad_token_id: int, pad_to_multiple_of: int | None = 8) -> None:
+        self.pad_token_id = int(pad_token_id if pad_token_id is not None else 0)
+        self.pad_to_multiple_of = pad_to_multiple_of
+
+    def __call__(self, features: list[dict[str, Any]]) -> dict[str, torch.Tensor]:
+        max_len = max(len(f["input_ids"]) for f in features)
+        if self.pad_to_multiple_of and max_len % self.pad_to_multiple_of != 0:
+            max_len = ((max_len // self.pad_to_multiple_of) + 1) * self.pad_to_multiple_of
+
+        bs = len(features)
+        input_ids = torch.full((bs, max_len), self.pad_token_id, dtype=torch.long)
+        attention_mask = torch.zeros((bs, max_len), dtype=torch.long)
+        has_tti = "token_type_ids" in features[0]
+        token_type_ids = torch.zeros((bs, max_len), dtype=torch.long) if has_tti else None
+        labels = torch.empty(bs, dtype=torch.long)
+
+        for i, f in enumerate(features):
+            l = len(f["input_ids"])
+            input_ids[i, :l] = torch.as_tensor(f["input_ids"], dtype=torch.long)
+            attention_mask[i, :l] = 1
+            if has_tti:
+                token_type_ids[i, :l] = torch.as_tensor(f["token_type_ids"], dtype=torch.long)
+            labels[i] = f["labels"]
+
+        batch: dict[str, torch.Tensor] = {
+            "input_ids": input_ids,
+            "attention_mask": attention_mask,
+            "labels": labels,
+        }
+        if has_tti and token_type_ids is not None:
+            batch["token_type_ids"] = token_type_ids
+        return batch
+
+
 class LengthGroupedBatchSampler(torch.utils.data.Sampler[list[int]]):
-    """Megabatch length-grouped batch sampler (3.5-4.5x faster dynamic padding on T4 with full shuffling)."""
+    """Megabatch length-grouped batch sampler (tight buckets with megabatch_mult=200 for minimal padding waste)."""
 
     def __init__(
         self,
         lengths: list[int],
         batch_size: int,
-        megabatch_mult: int = 50,
+        megabatch_mult: int = 200,
         weights: np.ndarray | None = None,
     ) -> None:
         self.lengths = lengths
@@ -415,11 +460,19 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
         attention_probs_dropout_prob=cfg.dropout,
         classifier_dropout=cfg.dropout,
     )
-    model = AutoModelForSequenceClassification.from_pretrained(
-        cfg.model_name,
-        config=model_cfg,
-        ignore_mismatched_sizes=True,
-    )
+    try:
+        model = AutoModelForSequenceClassification.from_pretrained(
+            cfg.model_name,
+            config=model_cfg,
+            attn_implementation="sdpa",
+            ignore_mismatched_sizes=True,
+        )
+    except Exception:
+        model = AutoModelForSequenceClassification.from_pretrained(
+            cfg.model_name,
+            config=model_cfg,
+            ignore_mismatched_sizes=True,
+        )
 
     if cfg.gradient_checkpointing:
         model.gradient_checkpointing_enable()
@@ -440,20 +493,26 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
     total_params = sum(p.numel() for p in model.parameters())
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
-    # Datasets & DataLoaders with Dynamic Padding
-    train_ds = TokenizedSentimentDataset(
-        train_df[cfg.text_col].astype(str).tolist(),
-        train_df["label_id"].to_numpy(),
-        tokenizer,
-        cfg.max_length,
-    )
-    val_ds = TokenizedSentimentDataset(
-        val_df[cfg.text_col].astype(str).tolist(),
-        val_df["label_id"].to_numpy(),
-        tokenizer,
-        cfg.max_length,
-    )
-    collator = DataCollatorWithPadding(tokenizer=tokenizer, pad_to_multiple_of=8 if use_fp16 else None)
+    # Cached pre-tokenized datasets in RAM (zero redundant CPU tokenization across seeds/ablations)
+    tr_key = (cfg.model_name, cfg.text_col, cfg.max_length, "train", cfg.train_subset_frac, cfg.seed if cfg.train_subset_frac < 1.0 else 0)
+    va_key = (cfg.model_name, cfg.text_col, cfg.max_length, "val", 1.0, 0)
+    if tr_key not in _DATASET_CACHE:
+        _DATASET_CACHE[tr_key] = TokenizedSentimentDataset(
+            train_df[cfg.text_col].astype(str).tolist(),
+            train_df["label_id"].to_numpy(),
+            tokenizer,
+            cfg.max_length,
+        )
+    if va_key not in _DATASET_CACHE:
+        _DATASET_CACHE[va_key] = TokenizedSentimentDataset(
+            val_df[cfg.text_col].astype(str).tolist(),
+            val_df["label_id"].to_numpy(),
+            tokenizer,
+            cfg.max_length,
+        )
+    train_ds = _DATASET_CACHE[tr_key]
+    val_ds = _DATASET_CACHE[va_key]
+    collator = FastTensorCollator(pad_token_id=tokenizer.pad_token_id, pad_to_multiple_of=8 if use_fp16 else None)
 
     if cfg.use_weighted_sampler:
         cls_w = compute_class_weights(train_df["label_id"].to_numpy(), num_classes, power=cfg.class_weight_power).numpy()
