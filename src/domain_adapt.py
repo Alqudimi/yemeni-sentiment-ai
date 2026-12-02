@@ -24,7 +24,7 @@ from transformers import (
     get_cosine_schedule_with_warmup,
 )
 
-from src.train import set_all_seeds
+from src.train import LengthGroupedBatchSampler, set_all_seeds
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SPLITS_DIR = PROJECT_ROOT / "data" / "splits"
@@ -35,6 +35,7 @@ class MLMDataset(Dataset):
         enc = tokenizer(texts, truncation=True, max_length=max_length, padding=False)
         self.input_ids = enc["input_ids"]
         self.attention_mask = enc["attention_mask"]
+        self.lengths = [len(x) for x in self.input_ids]
 
     def __len__(self) -> int:
         return len(self.input_ids)
@@ -79,7 +80,13 @@ def run_dapt_mlm(
         mlm_probability=mlm_prob,
         pad_to_multiple_of=8 if use_fp16 else None,
     )
-    loader = DataLoader(ds, batch_size=batch_size, shuffle=True, collate_fn=collator, num_workers=2, pin_memory=True)
+    loader = DataLoader(
+        ds,
+        batch_sampler=LengthGroupedBatchSampler(ds.lengths, batch_size=batch_size),
+        collate_fn=collator,
+        num_workers=2,
+        pin_memory=True,
+    )
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     total_steps = len(loader) * epochs

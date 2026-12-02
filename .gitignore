@@ -42,3 +42,8 @@ reports/data_analysis/suspicious_labels_cleanlab.csv
 reports/preprocessing/excluded_records_log.csv
 reports/preprocessing/all_excluded_records.csv
 reports/final_evaluation/*/error_cases_detailed.csv
+
+# Large logit numpy arrays (keep JSON summaries in git)
+experiments/metrics/*/*.npy
+experiments/metrics/*.db
+reports/final_evaluation/*/*.npy
