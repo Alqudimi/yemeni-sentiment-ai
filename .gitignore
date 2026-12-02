@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Large binary weights & checkpoints (stored locally / HF Hub)
+experiments/checkpoints/
+models/*/model.safetensors
+models/*/pytorch_model.bin
+models/*/optimizer.pt
+models/*/scheduler.pt
+models/*/*.bin
+*.ckpt
+
+# Secrets & environment
+.env
+*.token
+*secret*
+
+# OS / Editor
+.DS_Store
+.ipynb_checkpoints/

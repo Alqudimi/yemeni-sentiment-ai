@@ -1,0 +1,148 @@
+{
+  "dataset_repo": "eng7mi/yemeni-sentiment",
+  "commit_sha": "5a3507b9be11a095a179541cca9eeece9b9cfeb1",
+  "downloaded_at_utc": "2026-12-02T17:28:09.517194+00:00",
+  "license": "other",
+  "tags": [
+    "task_categories:text-classification",
+    "task_ids:multi-label-classification",
+    "language:ar",
+    "license:other",
+    "size_categories:10K<n<100K",
+    "format:csv",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "yemeni",
+    "arabic",
+    "dialect",
+    "sentiment",
+    "emotion",
+    "multi-label"
+  ],
+  "repo_files": [
+    ".gitattributes",
+    "README.md",
+    "yemeni_sentiment_verified.csv"
+  ],
+  "downloaded_files": [
+    {
+      "repo_path": "README.md",
+      "local_path": "/content/yemeni-sentiment-ai/data/raw/README.md",
+      "size_bytes": 2615,
+      "sha256": "f4f3023f50a7989e5efddc4ff5cafbab1c22828a243ea1743f6c560848cadd92"
+    },
+    {
+      "repo_path": "yemeni_sentiment_verified.csv",
+      "local_path": "/content/yemeni-sentiment-ai/data/raw/yemeni_sentiment_verified.csv",
+      "size_bytes": 9889828,
+      "sha256": "4fdb1a48e809b4925c3275362516a6831c994ea71cd68b1d9bb61a3b718f560b"
+    }
+  ],
+  "candidate_models": {
+    "faisalq/SaudiBERT": {
+      "available": true,
+      "sha": "418b72420c1ea3cd4dde398b7b267b3efa788c83",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-nc-4.0",
+      "license_tags": [
+        "license:cc-by-nc-4.0"
+      ],
+      "downloads": 359,
+      "library_name": "transformers",
+      "siblings": [
+        ".gitattributes",
+        "README.md",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ]
+    },
+    "UBC-NLP/MARBERTv2": {
+      "available": true,
+      "sha": "fe88db9db8ccdb0c4e1627495f405c44a5f89066",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "license_tags": [],
+      "downloads": 11419,
+      "library_name": "transformers",
+      "siblings": [
+        ".gitattributes",
+        "README.md",
+        "config.json",
+        "pytorch_model.bin",
+        "special_tokens_map.json",
+        "tf_model.h5",
+        "tokenizer_config.json",
+        "vocab.txt"
+      ]
+    },
+    "aubmindlab/bert-base-arabertv02": {
+      "available": true,
+      "sha": "016fb9d6768f522a59c6e0d2d5d5d43a4e1bff60",
+      "gated": false,
+      "private": false,
+      "license": null,
+      "license_tags": [],
+      "downloads": 528682,
+      "library_name": "transformers",
+      "siblings": [
+        ".gitattributes",
+        "README.md",
+        "config.json",
+        "flax_model.msgpack",
+        "model.safetensors",
+        "pytorch_model.bin",
+        "runs/eval/events.out.tfevents.1607681029.tpu-mother",
+        "runs/eval/events.out.tfevents.1607686495.tpu-mother",
+        "runs/eval/events.out.tfevents.1607688156.tpu-mother",
+        "runs/eval_results.txt",
+        "runs/events.out.tfevents.1605489565.tpu-mother",
+        "runs/events.out.tfevents.1605730291.tpu-mother",
+        "runs/events.out.tfevents.1606636322.tpu-mother",
+        "runs/events.out.tfevents.1606738342.tpu-mother",
+        "runs/events.out.tfevents.1606738557.tpu-mother",
+        "runs/events.out.tfevents.1607448114.tpu-mother",
+        "runs/events.out.tfevents.1607698247.tpu-mother",
+        "runs/events.out.tfevents.1608595021.tpu-mother",
+        "special_tokens_map.json",
+        "tf1_model.tar.gz",
+        "tf_model.h5",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.txt"
+      ]
+    },
+    "CAMeL-Lab/bert-base-arabic-camelbert-mix": {
+      "available": true,
+      "sha": "9be352797bdf28a9ae21e2ae582aaaca7abdb22d",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "license_tags": [
+        "license:apache-2.0"
+      ],
+      "downloads": 2587,
+      "library_name": "transformers",
+      "siblings": [
+        ".gitattributes",
+        "README.md",
+        "config.json",
+        "flax_model.msgpack",
+        "pytorch_model.bin",
+        "special_tokens_map.json",
+        "tf_model.h5",
+        "tokenizer_config.json",
+        "vocab.txt"
+      ]
+    }
+  }
+}
