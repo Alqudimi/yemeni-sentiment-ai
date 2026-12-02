@@ -1,0 +1,78 @@
+{
+  "preprocessing_ablation": {
+    "raw": {
+      "text_col": "text_raw",
+      "val_macro_f1": 0.5365,
+      "val_weighted_f1": 0.7076,
+      "val_accuracy": 0.7117,
+      "val_mcc": 0.6493,
+      "val_ece_cal": 0.029,
+      "best_epoch": 3,
+      "train_seconds": 345.6
+    },
+    "conservative": {
+      "text_col": "text_conservative",
+      "val_macro_f1": 0.5609,
+      "val_weighted_f1": 0.7045,
+      "val_accuracy": 0.7088,
+      "val_mcc": 0.6463,
+      "val_ece_cal": 0.0293,
+      "best_epoch": 3,
+      "train_seconds": 339.9
+    },
+    "moderate": {
+      "text_col": "text_moderate",
+      "val_macro_f1": 0.5362,
+      "val_weighted_f1": 0.7026,
+      "val_accuracy": 0.7073,
+      "val_mcc": 0.6441,
+      "val_ece_cal": 0.0299,
+      "best_epoch": 3,
+      "train_seconds": 340.5
+    },
+    "broad": {
+      "text_col": "text_broad",
+      "val_macro_f1": 0.5594,
+      "val_weighted_f1": 0.7093,
+      "val_accuracy": 0.7112,
+      "val_mcc": 0.6494,
+      "val_ece_cal": 0.0298,
+      "best_epoch": 4,
+      "train_seconds": 337.9
+    }
+  },
+  "selected_preprocessing": "conservative",
+  "selected_text_col": "text_conservative",
+  "max_length_ablation": {
+    "96": {
+      "max_length": 96,
+      "val_macro_f1": 0.5607,
+      "val_weighted_f1": 0.709,
+      "val_accuracy": 0.7115,
+      "val_mcc": 0.6496,
+      "best_epoch": 4,
+      "train_seconds": 331.9
+    },
+    "128": {
+      "text_col": "text_conservative",
+      "val_macro_f1": 0.5609,
+      "val_weighted_f1": 0.7045,
+      "val_accuracy": 0.7088,
+      "val_mcc": 0.6463,
+      "val_ece_cal": 0.0293,
+      "best_epoch": 3,
+      "train_seconds": 339.9
+    },
+    "256": {
+      "max_length": 256,
+      "val_macro_f1": 0.54,
+      "val_weighted_f1": 0.7048,
+      "val_accuracy": 0.7089,
+      "val_mcc": 0.6457,
+      "best_epoch": 3,
+      "train_seconds": 497.1
+    }
+  },
+  "selected_max_length": 128,
+  "length_selection_note": "Selected 128 based on highest Validation Macro F1."
+}
