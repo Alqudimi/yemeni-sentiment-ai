@@ -123,7 +123,54 @@ def update_all_docs() -> None:
 {chr(10).join(rows)}
 """
     (DOCS_DIR / "04_EXPERIMENT_LOG.md").write_text(ledger_md, encoding="utf-8")
-    print(f"[DOCS] Updated docs/03_PROGRESS_AND_ROADMAP.md and docs/04_EXPERIMENT_LOG.md ({len(all_runs)} completed runs logged).")
+
+    # 05_EXECUTION_JOURNAL.md: How each step was done, exact duration, exact results & git trace
+    import subprocess
+    try:
+        git_log = subprocess.check_output(
+            ["git", "-C", str(PROJECT_ROOT), "log", "--pretty=format:| `%h` | %ad | %s |", "--date=format:%Y-%m-%d %H:%M", "-n", "25"],
+            text=True,
+        ).strip()
+    except Exception:
+        git_log = ""
+
+    def _sum_sec(prefix: str) -> float:
+        return sum(float(r["seconds"]) for r in all_runs if r["run_name"].startswith(prefix))
+
+    dapt_meta = _load("experiments/checkpoints/saudibert_yemeni_dapt_mlm/dapt_metadata.json")
+    dapt_mlm_sec = float(dapt_meta.get("total_seconds", 0.0)) if dapt_meta else 0.0
+    prep_sec = _sum_sec("ablation_")
+    hpo_sec = _sum_sec("saudibert_yemeni_hpo_")
+    adv_sec = _sum_sec("adv_") + dapt_mlm_sec
+    bench_sec = _sum_sec("bench_")
+    total_gpu_sec = prep_sec + hpo_sec + adv_sec + bench_sec
+
+    journal_md = f"""# 05 — سجل التنفيذ الزمني والمنهجي خطوة بخطوة (Execution Journal: How, How Long & What Result)
+
+> آخر تحديث تلقائي: `{now}` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **{total_gpu_sec/60:.1f} دقيقة ({total_gpu_sec:.0f} ثانية)** عبر **{len(all_runs)} تجربة مكتملة**.
+
+## ملخص المراحل: كيف نُفّذت، كم استغرقت، وماذا كانت النتيجة؟
+
+| المرحلة | كيف تم التنفيذ (السكربت والطريقة) | المدة الفعلية | النتيجة والقرار المُعتمد |
+|---|---|---:|---|
+| **Phase 1: التنزيل والاستكشاف** | `src/data_download.py` — فحص مستودع `eng7mi/yemeni-sentiment`، تنزيل `yemeni_sentiment_verified.csv`، تحقق SHA256، تدقيق تراخيص 4 نماذج | ~5 ثوانٍ | `64,200` سجل، `16` فئة (`228:1` توازن)، `label_2` على `34.84%`، بلا تقسيم مسبق |
+| **Phase 2: تدقيق الجودة العميق** | `src/data_audit.py` — فحص 23 مؤشر نصي + 5-Fold TF-IDF + Cleanlab + تمثيلات MiniLM على GPU + K-Means + PCA + UMAP | ~11 دقيقة | TF-IDF Macro F1 = `0.4051`؛ رصد Cleanlab `24.27%` (`19.8%` تطابق `label_2`/`label_3`)؛ اكتشاف كتل محادثات `id` (`70.04%` متجاورة) |
+| **Phases 3–5: التنظيف وأشباه التكرار والتقسيم** | `src/preprocessing.py` + `src/deduplication.py` + `src/dataset_builder.py` — Mean-Centered GPU Top-15 Semantic + char3 Jaccard >= 0.80 + `StratifiedGroupKFold` | ~45 ثانية | استبعاد `186` شبه تكرار متحقّق (`64,014` سجل نظيف)؛ تقسيم `51,093 / 6,624 / 6,297` بصفر تسرب مُثبت بـ `pytest` |
+| **Phase 10: التحقق من استئناف Checkpoints** | `tests/test_checkpoint_resume.py` — إيقاف حقيقي بعد Epoch 1 واستعادة Model+Opt+Sched+Scaler+RNG | ~24 ثانية | اجتاز الاختبار `[PASS]` بعد إصلاح استعادة CPU ByteTensor للـ RNG |
+| **Phase 6.1–6.2: مقارنة المعالجة والطول** | `src/run_experiments.py --stage prep_ablation` — 4 استراتيجيات نصية + 3 أطوال (`96/128/256`) على `SaudiBERT` (Val فقط) + تسريع 3.4× | {prep_sec/60:.1f} دقيقة ({prep_sec:.0f}s) | فازت **`conservative` (`0.5609`)** على `raw` (`0.5365`) و`moderate` (`0.5362`) و`broad` (`0.5594`)؛ و**`max_length=128`** |
+| **Phase 6.3: Optuna HPO** | `src/optimize.py` — 6 تجارب TPE عبر SQLite على `SaudiBERT` (Val Macro F1 فقط) | {hpo_sec/60:.1f} دقيقة ({hpo_sec:.0f}s) | أفضل تجربة Trial #4: **`val_macro_f1 = 0.5741`** (`lr=4.60e-5`, `bs=64`, `dropout=0.2`, `head_mult=5`, `cosine`) |
+| **Phase 8: تقنيات Fine-Tuning المتقدمة** | `src/run_experiments.py --stage advanced_ft` + `src/domain_adapt.py` — 5 دوال خسارة + LoRA + Gradual Unfreezing + Freeze-6 + Train-Only DAPT-MLM (`bs=32x4`) | {adv_sec/60:.1f} دقيقة ({adv_sec:.0f}s) | فازت **`focal_loss` (`0.5663`, BalAcc `0.5907`)**؛ `gradual_unfreeze=0.5679`, `freeze_bottom_6=0.5670`, `LoRA(1.84%)=0.5602`؛ DAPT-MLM (`-0.0010` Macro F1، `+0.0023` WF1) |
+| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | {bench_sec/60:.1f} دقيقة ({bench_sec:.0f}s) | {"اكتمل التقييم الكامل على Test المعزول!" if bench else "جارٍ التنفيذ الآن على Tesla T4 GPU..."} |
+| **Phases 9–17: Ensemble + Error Analysis + HF Hub** | `src/ensemble.py` + `src/evaluate.py` + `src/verify_live_inference.py` + `src/upload.py` + `src/generate_final_report.py` | {"~4 دقائق" if final_sel else "مجدول تلقائيًا"} | {"اكتمل!" if final_sel else "مجدول تلقائيًا فور انتهاء Benchmark"} |
+
+## سجل التزامات GitHub (Full Traceability Log)
+
+| Commit | Timestamp | Description |
+|---|---|---|
+{git_log}
+"""
+    (DOCS_DIR / "05_EXECUTION_JOURNAL.md").write_text(journal_md, encoding="utf-8")
+    print(f"[DOCS] Updated docs/03, docs/04, and docs/05_EXECUTION_JOURNAL.md ({len(all_runs)} completed runs logged).")
 
 
 if __name__ == "__main__":
