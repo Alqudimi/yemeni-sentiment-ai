@@ -1,6 +1,6 @@
 # 04 — سجل التجارب الكامل (Live Experiment Ledger)
 
-> آخر تحديث تلقائي: `2026-12-02 20:49 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
+> آخر تحديث تلقائي: `2026-12-02 21:08 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
 
 | Run Name | Model | Text | FT Mode | Loss | MaxLen | Seed | Val Macro F1 | Val WF1 | Val Acc | Val ECE (Cal) | Test Macro F1 | Test Acc | Time |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -8,7 +8,9 @@
 | `saudibert_yemeni_hpo_trial_02` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5721** | 0.6927 | 0.6901 | 0.0218 | *(Val-only)* | — | 304s |
 | `adv_ft_saudibert_gradual_unfreeze` | `SaudiBERT` | `text_conservative` | `gradual_unfreeze` | `focal` | 128 | 42 | **0.5679** | 0.7014 | 0.6990 | 0.0258 | *(Val-only)* | — | 341s |
 | `adv_ft_saudibert_freeze_bottom_6` | `SaudiBERT` | `text_conservative` | `freeze_bottom_6` | `focal` | 128 | 42 | **0.5670** | 0.6950 | 0.6923 | 0.0308 | *(Val-only)* | — | 265s |
+| `bench_saudibert_seed102` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 102 | **0.5669** | 0.6983 | 0.6967 | 0.0287 | 0.5279 | 0.6783 | 415s |
 | `adv_loss_saudibert_focal_loss` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5663** | 0.7014 | 0.6993 | 0.0294 | *(Val-only)* | — | 332s |
+| `bench_saudibert_seed42` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5655** | 0.6994 | 0.6973 | 0.0277 | 0.5285 | 0.6800 | 459s |
 | `adv_dapt_saudibert_ft` | `saudibert_yemeni_dapt_mlm` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5653** | 0.7037 | 0.7006 | 0.0331 | *(Val-only)* | — | 433s |
 | `saudibert_yemeni_hpo_trial_01` | `SaudiBERT` | `text_conservative` | `full` | `weighted_ce` | 128 | 42 | **0.5647** | 0.6941 | 0.6896 | 0.0300 | *(Val-only)* | — | 338s |
 | `adv_loss_saudibert_weighted_ce_sqrt` | `SaudiBERT` | `text_conservative` | `full` | `weighted_ce` | 128 | 42 | **0.5610** | 0.6984 | 0.6949 | 0.0345 | *(Val-only)* | — | 332s |

@@ -47,3 +47,6 @@ reports/final_evaluation/*/error_cases_detailed.csv
 experiments/metrics/*/*.npy
 experiments/metrics/*.db
 reports/final_evaluation/*/*.npy
+
+# Interim embeddings & parquet caches
+data/interim/

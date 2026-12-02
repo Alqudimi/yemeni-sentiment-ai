@@ -1,6 +1,6 @@
 # 05 — سجل التنفيذ الزمني والمنهجي خطوة بخطوة (Execution Journal: How, How Long & What Result)
 
-> آخر تحديث تلقائي: `2026-12-02 20:49 UTC` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **127.1 دقيقة (7626 ثانية)** عبر **21 تجربة مكتملة**.
+> آخر تحديث تلقائي: `2026-12-02 21:08 UTC` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **141.7 دقيقة (8500 ثانية)** عبر **23 تجربة مكتملة**.
 
 ## ملخص المراحل: كيف نُفّذت، كم استغرقت، وماذا كانت النتيجة؟
 
@@ -13,13 +13,14 @@
 | **Phase 6.1–6.2: مقارنة المعالجة والطول** | `src/run_experiments.py --stage prep_ablation` — 4 استراتيجيات نصية + 3 أطوال (`96/128/256`) على `SaudiBERT` (Val فقط) + تسريع 3.4× | 36.5 دقيقة (2193s) | فازت **`conservative` (`0.5609`)** على `raw` (`0.5365`) و`moderate` (`0.5362`) و`broad` (`0.5594`)؛ و**`max_length=128`** |
 | **Phase 6.3: Optuna HPO** | `src/optimize.py` — 6 تجارب TPE عبر SQLite على `SaudiBERT` (Val Macro F1 فقط) | 31.8 دقيقة (1908s) | أفضل تجربة Trial #4: **`val_macro_f1 = 0.5741`** (`lr=4.60e-5`, `bs=64`, `dropout=0.2`, `head_mult=5`, `cosine`) |
 | **Phase 8: تقنيات Fine-Tuning المتقدمة** | `src/run_experiments.py --stage advanced_ft` + `src/domain_adapt.py` — 5 دوال خسارة + LoRA + Gradual Unfreezing + Freeze-6 + Train-Only DAPT-MLM (`bs=32x4`) | 58.7 دقيقة (3525s) | فازت **`focal_loss` (`0.5663`, BalAcc `0.5907`)**؛ `gradual_unfreeze=0.5679`, `freeze_bottom_6=0.5670`, `LoRA(1.84%)=0.5602`؛ DAPT-MLM (`-0.0010` Macro F1، `+0.0023` WF1) |
-| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | 0.0 دقيقة (0s) | جارٍ التنفيذ الآن على Tesla T4 GPU... |
+| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | 14.6 دقيقة (874s) | جارٍ التنفيذ الآن على Tesla T4 GPU... |
 | **Phases 9–17: Ensemble + Error Analysis + HF Hub** | `src/ensemble.py` + `src/evaluate.py` + `src/verify_live_inference.py` + `src/upload.py` + `src/generate_final_report.py` | مجدول تلقائيًا | مجدول تلقائيًا فور انتهاء Benchmark |
 
 ## سجل التزامات GitHub (Full Traceability Log)
 
 | Commit | Timestamp | Description |
 |---|---|---|
+| `787000d` | 2026-12-02 20:49 | Add auto-generated docs/05_EXECUTION_JOURNAL.md tracking how each phase ran, exact duration, results, and Git commit trace |
 | `09927b4` | 2026-12-02 20:45 | Phase 8: Advanced FT ablations (loss=focal_loss, LoRA/Freezing/DAPT-MLM) complete |
 | `98d5d1d` | 2026-12-02 20:33 | Sync freeze_bottom_6 result (val_macro_f1=0.5670) and use grad_accum=4 (bs=32x4) for OOM-safe 75k-vocab DAPT-MLM |
 | `df0b355` | 2026-12-02 20:28 | Fix unescaped f-string braces caught by uvx ruff in generate_final_report.py, optimize uv CI, and sync gradual_unfreeze result |
