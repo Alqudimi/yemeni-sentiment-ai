@@ -15,6 +15,19 @@ models/*/scheduler.pt
 models/*/*.bin
 *.ckpt
 
+# Raw & derived dataset files (reproducible via src/data_download.py; do not redistribute raw dataset)
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.jsonl
+data/raw/README.md
+data/interim/*.parquet
+data/interim/*.csv
+data/processed/*.parquet
+data/processed/*.csv
+data/splits/*.parquet
+data/splits/*.csv
+
+
 # Secrets & environment
 .env
 *.token

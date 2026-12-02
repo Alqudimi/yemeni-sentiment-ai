@@ -1,0 +1,22 @@
+strategies:
+  - raw
+  - conservative
+  - moderate
+  - broad
+
+default_strategy: "conservative" # Will be empirically verified in Phase 6 ablation
+
+preserve_emotional_signals:
+  keep_negations: true
+  keep_emojis: true
+  keep_exclamation_question: true
+  keep_colloquial_slang: true
+  keep_profanity: true
+  use_arabic_stopwords: false
+
+deduplication:
+  exact_normalized_dedup: true
+  conflict_resolution: "drop_conflicting_group" # Never randomly pick a conflicting label across splits
+  near_duplicate_cosine_thresholds_to_test: [0.99, 0.98, 0.96, 0.94]
+  selected_near_duplicate_cosine_threshold: 0.98 # Verified via sample review in Phase 3
+  min_chars_for_semantic_dedup: 20 # Short emotional phrases like 'الله يرحمه' or 'كفو' have high cosine similarity legitimately

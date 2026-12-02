@@ -1,0 +1,51 @@
+primary_model: "faisalq/SaudiBERT"
+benchmark_models:
+  - "faisalq/SaudiBERT"
+  - "UBC-NLP/MARBERTv2"
+  - "aubmindlab/bert-base-arabertv02"
+  - "CAMeL-Lab/bert-base-arabic-camelbert-mix"
+
+hardware:
+  fp16: true # Tesla T4 supports FP16 natively (not BF16)
+  bf16: false
+  gradient_checkpointing: false # Enabled automatically if sequence length or VRAM requires
+  dataloader_num_workers: 2
+  pin_memory: true
+
+default_hyperparameters:
+  max_length: 128 # Refined after tokenizer length percentile analysis
+  batch_size: 32
+  eval_batch_size: 64
+  grad_accum_steps: 1
+  learning_rate: 2.5e-5
+  head_learning_rate_multiplier: 5.0 # Differential LR for classification head
+  llrd_decay: 0.95 # Layer-wise learning rate decay
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  scheduler: "cosine"
+  max_epochs: 5
+  early_stopping_patience: 2
+  max_grad_norm: 1.0
+  dropout: 0.1
+  loss_type: "cross_entropy" # Tested: cross_entropy, weighted_ce, focal, label_smoothing
+  label_smoothing: 0.05
+  focal_gamma: 2.0
+  class_weight_power: 0.5 # Square-root inverse frequency to prevent extreme minority collapse
+
+seeds:
+  - 42
+  - 102
+  - 2026
+
+optuna:
+  n_trials: 12
+  metric: "macro_f1"
+  direction: "maximize"
+  timeout_seconds: 2400
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.1
+  target_modules: ["query", "key", "value", "dense"]
+  learning_rate: 2.0e-4

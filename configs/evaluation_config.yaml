@@ -1,0 +1,27 @@
+primary_metric: "macro_f1"
+metrics:
+  - accuracy
+  - macro_precision
+  - macro_recall
+  - macro_f1
+  - weighted_f1
+  - balanced_accuracy
+  - mcc
+  - roc_auc_ovr_macro
+  - pr_auc_macro
+  - ece
+  - brier_score
+  - any_label_accuracy
+
+calibration:
+  temperature_scaling: true
+  n_ece_bins: 15
+
+ensemble:
+  methods:
+    - hard_voting
+    - soft_voting
+    - weighted_soft_voting
+    - calibrated_weighted_soft_voting
+  optimize_weights_on: "validation_only"
+  never_touch_test_for_tuning: true
