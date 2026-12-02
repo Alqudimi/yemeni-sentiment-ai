@@ -36,3 +36,9 @@ data/splits/*.csv
 # OS / Editor
 .DS_Store
 .ipynb_checkpoints/
+
+# Audit CSVs containing raw dataset texts (reproducible locally)
+reports/data_analysis/suspicious_labels_cleanlab.csv
+reports/preprocessing/excluded_records_log.csv
+reports/preprocessing/all_excluded_records.csv
+reports/final_evaluation/*/error_cases_detailed.csv

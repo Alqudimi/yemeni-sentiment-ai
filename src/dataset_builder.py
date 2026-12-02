@@ -86,8 +86,8 @@ def verify_zero_leakage(df: pd.DataFrame) -> dict[str, Any]:
 
 
 def build_datasets(
-    remove_cosine_threshold: float = 0.985,
-    group_cosine_threshold: float = 0.95,
+    remove_cosine_threshold: float = 0.97,
+    group_cosine_threshold: float = 0.94,
     min_chars_semantic: int = 25,
     drop_zero_arabic_non_emoji: bool = True,
 ) -> dict[str, Any]:

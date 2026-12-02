@@ -1,0 +1,111 @@
+{
+  "step_counts": [
+    {
+      "step": "0_raw_loaded",
+      "rows": 64200
+    },
+    {
+      "step": "1_after_exact_and_near_deduplication",
+      "rows": 64014
+    },
+    {
+      "step": "2_after_zero_arabic_filter",
+      "rows": 64014
+    }
+  ],
+  "total_excluded": 186,
+  "exclusion_reasons": {
+    "near_duplicate_cos_ge_0.97_jacc_ge_0.8": 105,
+    "near_duplicate_cluster_dedup_cos_ge_0.97": 49,
+    "near_duplicate_conflicting_label_cos_ge_0.97": 32
+  },
+  "split_strategy": "StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=42) grouped by semantic similarity connected components (cos >= 0.95) -> 80% Train / 10% Val / 10% Test",
+  "leakage_checks": {
+    "train_vs_val": {
+      "id_overlap": 0,
+      "raw_text_overlap": 0,
+      "dedup_key_overlap": 0,
+      "leakage_group_overlap": 0
+    },
+    "train_vs_test": {
+      "id_overlap": 0,
+      "raw_text_overlap": 0,
+      "dedup_key_overlap": 0,
+      "leakage_group_overlap": 0
+    },
+    "val_vs_test": {
+      "id_overlap": 0,
+      "raw_text_overlap": 0,
+      "dedup_key_overlap": 0,
+      "leakage_group_overlap": 0
+    }
+  },
+  "splits": {
+    "train": {
+      "count": 51093,
+      "pct": 79.82,
+      "per_class": {
+        "محايد": 16520,
+        "غضب": 8514,
+        "حب/إعجاب": 7369,
+        "سخرية": 6699,
+        "كراهية/احتقار": 2486,
+        "فخر": 1602,
+        "أمل/تفاؤل": 1578,
+        "خيبة أمل": 1215,
+        "حزن": 1159,
+        "فرح": 1145,
+        "امتنان": 848,
+        "تعاطف": 794,
+        "قلق": 424,
+        "إحباط/يأس": 357,
+        "دهشة": 309,
+        "خوف": 74
+      }
+    },
+    "val": {
+      "count": 6624,
+      "pct": 10.35,
+      "per_class": {
+        "محايد": 2120,
+        "غضب": 1056,
+        "حب/إعجاب": 934,
+        "سخرية": 942,
+        "كراهية/احتقار": 314,
+        "فخر": 201,
+        "أمل/تفاؤل": 220,
+        "خيبة أمل": 173,
+        "حزن": 142,
+        "فرح": 160,
+        "امتنان": 110,
+        "تعاطف": 102,
+        "قلق": 56,
+        "إحباط/يأس": 51,
+        "دهشة": 34,
+        "خوف": 9
+      }
+    },
+    "test": {
+      "count": 6297,
+      "pct": 9.84,
+      "per_class": {
+        "محايد": 1988,
+        "غضب": 1105,
+        "حب/إعجاب": 864,
+        "سخرية": 859,
+        "كراهية/احتقار": 336,
+        "فخر": 208,
+        "أمل/تفاؤل": 185,
+        "خيبة أمل": 137,
+        "حزن": 158,
+        "فرح": 130,
+        "امتنان": 95,
+        "تعاطف": 91,
+        "قلق": 56,
+        "إحباط/يأس": 51,
+        "دهشة": 26,
+        "خوف": 8
+      }
+    }
+  }
+}
