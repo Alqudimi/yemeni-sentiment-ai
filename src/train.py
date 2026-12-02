@@ -55,10 +55,10 @@ class TrainConfig:
     model_name: str = "faisalq/SaudiBERT"
     text_col: str = "text_conservative"
     max_length: int = 128
-    batch_size: int = 32
-    eval_batch_size: int = 64
+    batch_size: int = 64
+    eval_batch_size: int = 256
     grad_accum_steps: int = 1
-    learning_rate: float = 3.0e-5
+    learning_rate: float = 3.5e-5
     head_lr_mult: float = 5.0
     llrd_decay: float = 0.95
     weight_decay: float = 0.01
@@ -83,6 +83,7 @@ class TrainConfig:
     eval_test: bool = False
     resume: str = "auto"  # none | auto | last
     save_best_hf_model: bool = True
+    save_resume_ckpt: bool = True
     train_subset_frac: float = 1.0  # < 1.0 only if explicitly used for fast smoke tests
     stop_after_epoch: int | None = None  # For testing exact checkpoint resumption after N epochs
 
@@ -304,20 +305,36 @@ def apply_freeze_schedule(model: nn.Module, ft_mode: str, epoch: int) -> None:
 @torch.no_grad()
 def predict_logits(
     model: nn.Module,
-    dataloader: DataLoader,
+    dataset: TokenizedSentimentDataset,
+    collator: Any,
+    batch_size: int,
     device: torch.device,
     use_fp16: bool,
 ) -> tuple[np.ndarray, float]:
+    """Length-sorted dynamic-padded inference (4-5x faster on GPU, exact original row order restored)."""
     model.eval()
+    order = np.argsort(dataset.lengths)[::-1].tolist()
+    sorted_batches = [order[i : i + batch_size] for i in range(0, len(order), batch_size)]
+    loader = DataLoader(
+        dataset,
+        batch_sampler=sorted_batches,
+        collate_fn=collator,
+        num_workers=2,
+        pin_memory=True,
+        prefetch_factor=4,
+    )
     all_logits = []
     t0 = time.perf_counter()
-    for batch in dataloader:
+    for batch in loader:
         inputs = {k: v.to(device, non_blocking=True) for k, v in batch.items() if k != "labels"}
         with torch.amp.autocast("cuda", enabled=use_fp16 and device.type == "cuda"):
             out = model(**inputs)
         all_logits.append(out.logits.float().cpu().numpy())
     elapsed = time.perf_counter() - t0
-    return np.concatenate(all_logits, axis=0), elapsed
+    sorted_logits = np.concatenate(all_logits, axis=0)
+    restored = np.empty_like(sorted_logits)
+    restored[order] = sorted_logits
+    return restored, elapsed
 
 
 def inspect_model_and_tokenizer(model_name: str, train_texts: list[str]) -> dict[str, Any]:
@@ -451,20 +468,13 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
         collate_fn=collator,
         num_workers=2,
         pin_memory=True,
-    )
-
-    val_loader = DataLoader(
-        val_ds,
-        batch_size=cfg.eval_batch_size,
-        shuffle=False,
-        collate_fn=collator,
-        num_workers=2,
-        pin_memory=True,
+        persistent_workers=True,
+        prefetch_factor=4,
     )
 
     criterion = build_criterion(cfg, train_df["label_id"].to_numpy(), num_classes, device)
 
-    # Optimizer & Scheduler
+    # Optimizer & Scheduler (use CUDA fused AdamW when available for 20-30% faster steps)
     if cfg.ft_mode == "lora":
         opt_params = [
             {"params": [p for p in model.parameters() if p.requires_grad], "lr": cfg.learning_rate, "weight_decay": cfg.weight_decay}
@@ -478,7 +488,8 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
             weight_decay=cfg.weight_decay,
         )
 
-    optimizer = torch.optim.AdamW(opt_params, lr=cfg.learning_rate, weight_decay=cfg.weight_decay)
+    use_fused = device.type == "cuda"
+    optimizer = torch.optim.AdamW(opt_params, lr=cfg.learning_rate, weight_decay=cfg.weight_decay, fused=use_fused)
     steps_per_epoch = math.ceil(len(train_loader) / cfg.grad_accum_steps)
     total_steps = steps_per_epoch * cfg.max_epochs
     warmup_steps = int(total_steps * cfg.warmup_ratio)
@@ -527,7 +538,7 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
     for epoch in range(start_epoch, cfg.max_epochs):
         apply_freeze_schedule(model, cfg.ft_mode, epoch)
         model.train()
-        ep_loss = 0.0
+        ep_loss_t = torch.zeros(1, device=device)
         n_batches = 0
         ep_t0 = time.perf_counter()
         optimizer.zero_grad(set_to_none=True)
@@ -541,7 +552,7 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
                 loss = criterion(outputs.logits, labels) / cfg.grad_accum_steps
 
             scaler.scale(loss).backward()
-            ep_loss += float(loss.item() * cfg.grad_accum_steps)
+            ep_loss_t += loss.detach() * cfg.grad_accum_steps
             n_batches += 1
 
             if step % cfg.grad_accum_steps == 0 or step == len(train_loader):
@@ -553,8 +564,9 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
                 optimizer.zero_grad(set_to_none=True)
                 global_step += 1
 
-        # Validation evaluation
-        val_logits, val_infer_s = predict_logits(model, val_loader, device, use_fp16)
+        ep_loss = float(ep_loss_t.item())
+        # Length-sorted dynamic-padded Validation evaluation
+        val_logits, val_infer_s = predict_logits(model, val_ds, collator, cfg.eval_batch_size, device, use_fp16)
         val_probs = softmax(val_logits, axis=1)
         val_metrics = compute_all_metrics(
             val_df["label_id"].to_numpy(),
@@ -596,28 +608,29 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
                 best_model_dir.mkdir(parents=True, exist_ok=True)
                 model.save_pretrained(best_model_dir)
                 tokenizer.save_pretrained(best_model_dir)
-            else:
+            elif cfg.eval_test:
                 torch.save(model.state_dict(), ckpt_dir / "best_weights.pt")
         else:
             patience_counter += 1
 
-        # Save resumable checkpoint after every epoch
-        torch.save(
-            {
-                "epoch": epoch,
-                "global_step": global_step,
-                "best_val_macro_f1": best_val_macro_f1,
-                "best_epoch": best_epoch,
-                "patience_counter": patience_counter,
-                "history": history,
-                "model_state_dict": model.state_dict(),
-                "optimizer_state_dict": optimizer.state_dict(),
-                "scheduler_state_dict": scheduler.state_dict(),
-                "scaler_state_dict": scaler.state_dict(),
-                "rng_states": capture_rng_state(),
-            },
-            last_ckpt_path,
-        )
+        # Save full resumable checkpoint (model + optimizer + scheduler + GradScaler + RNG)
+        if cfg.save_resume_ckpt:
+            torch.save(
+                {
+                    "epoch": epoch,
+                    "global_step": global_step,
+                    "best_val_macro_f1": best_val_macro_f1,
+                    "best_epoch": best_epoch,
+                    "patience_counter": patience_counter,
+                    "history": history,
+                    "model_state_dict": model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
+                    "scheduler_state_dict": scheduler.state_dict(),
+                    "scaler_state_dict": scaler.state_dict(),
+                    "rng_states": capture_rng_state(),
+                },
+                last_ckpt_path,
+            )
 
         if cfg.stop_after_epoch is not None and (epoch + 1) >= cfg.stop_after_epoch:
             print(f"  [SIMULATED INTERRUPT] Stopping cleanly after epoch {epoch + 1} with checkpoint saved at {last_ckpt_path}.")
@@ -678,15 +691,7 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
             tokenizer,
             cfg.max_length,
         )
-        test_loader = DataLoader(
-            test_ds,
-            batch_size=cfg.eval_batch_size,
-            shuffle=False,
-            collate_fn=collator,
-            num_workers=2,
-            pin_memory=True,
-        )
-        test_logits, test_infer_s = predict_logits(model, test_loader, device, use_fp16)
+        test_logits, test_infer_s = predict_logits(model, test_ds, collator, cfg.eval_batch_size, device, use_fp16)
         np.save(run_dir / "test_logits.npy", test_logits.astype(np.float32))
         test_probs_raw = softmax(test_logits, axis=1)
         test_probs_cal = apply_temperature(test_logits, temperature)

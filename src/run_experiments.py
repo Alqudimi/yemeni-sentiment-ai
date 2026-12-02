@@ -76,8 +76,8 @@ def stage_prep_ablation() -> dict[str, Any]:
             model_name="faisalq/SaudiBERT",
             text_col=col,
             max_length=128,
-            batch_size=32,
-            learning_rate=3.0e-5,
+            batch_size=64,
+            learning_rate=4.0e-5,
             head_lr_mult=3.0,
             llrd_decay=0.95,
             weight_decay=0.01,
@@ -88,6 +88,7 @@ def stage_prep_ablation() -> dict[str, Any]:
             seed=42,
             eval_test=False,
             save_best_hf_model=False,
+            save_resume_ckpt=False,
         )
         res = train_and_evaluate(cfg)
         prep_results[strat] = {
@@ -116,9 +117,9 @@ def stage_prep_ablation() -> dict[str, Any]:
             model_name="faisalq/SaudiBERT",
             text_col=best_text_col,
             max_length=maxlen,
-            batch_size=32 if maxlen <= 128 else 16,
+            batch_size=64 if maxlen <= 128 else 32,
             grad_accum_steps=1 if maxlen <= 128 else 2,
-            learning_rate=3.0e-5,
+            learning_rate=4.0e-5,
             head_lr_mult=3.0,
             llrd_decay=0.95,
             weight_decay=0.01,
@@ -129,6 +130,7 @@ def stage_prep_ablation() -> dict[str, Any]:
             seed=42,
             eval_test=False,
             save_best_hf_model=False,
+            save_resume_ckpt=False,
         )
         res = train_and_evaluate(cfg)
         len_results[str(maxlen)] = {
@@ -214,7 +216,7 @@ def stage_advanced_ft() -> dict[str, Any]:
     head_mult = float(hp["head_lr_mult"])
     sched = str(hp["scheduler"])
     bs_eff = int(hp["batch_size"])
-    actual_bs = 32 if maxlen <= 128 else 16
+    actual_bs = 64 if maxlen <= 128 else 32
     grad_accum = max(1, bs_eff // actual_bs)
 
     results: dict[str, Any] = {"loss_and_imbalance": {}, "ft_strategies": {}, "dapt_mlm": {}}
@@ -247,6 +249,7 @@ def stage_advanced_ft() -> dict[str, Any]:
             seed=42,
             eval_test=False,
             save_best_hf_model=False,
+            save_resume_ckpt=False,
             **extra,
         )
         res = train_and_evaluate(cfg)
@@ -293,6 +296,7 @@ def stage_advanced_ft() -> dict[str, Any]:
             seed=42,
             eval_test=False,
             save_best_hf_model=False,
+            save_resume_ckpt=False,
             **best_loss_extra,
             **extra_mode,
         )
@@ -383,7 +387,7 @@ def stage_benchmark(seeds: list[int] = [42, 102, 2026]) -> dict[str, Any]:
     head_mult = float(hp["head_lr_mult"])
     sched = str(hp["scheduler"])
     bs_eff = int(hp["batch_size"])
-    actual_bs = 32 if maxlen <= 128 else 16
+    actual_bs = 64 if maxlen <= 128 else 32
     grad_accum = max(1, bs_eff // actual_bs)
 
     models_spec = [

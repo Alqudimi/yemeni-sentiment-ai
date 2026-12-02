@@ -47,11 +47,11 @@ def run_optuna_hpo(
         llrd_decay = trial.suggest_categorical("llrd_decay", [0.90, 0.95, 1.0])
         head_lr_mult = trial.suggest_categorical("head_lr_mult", [1.0, 3.0, 5.0])
         scheduler = trial.suggest_categorical("scheduler", ["cosine", "linear"])
-        batch_size = trial.suggest_categorical("batch_size", [32, 64])
+        batch_size = trial.suggest_categorical("batch_size", [64, 128])
         loss_type = trial.suggest_categorical("loss_type", ["cross_entropy", "label_smoothing", "weighted_ce", "focal"])
 
-        grad_accum = 1 if batch_size == 32 else 2
-        actual_bs = 32  # Keep GPU memory constant at 32 per micro-batch; emulate 64 via grad_accum=2
+        actual_bs = 64 if max_length <= 128 else 32
+        grad_accum = max(1, batch_size // actual_bs)
 
         cfg = TrainConfig(
             run_name=f"{study_name}_trial_{trial.number:02d}",
@@ -76,6 +76,7 @@ def run_optuna_hpo(
             seed=seed,
             eval_test=False,  # STRICTLY NEVER touch Test during HPO!
             save_best_hf_model=False,
+            save_resume_ckpt=False,
         )
         res = train_and_evaluate(cfg, overwrite=False)
         val_mf1 = float(res["best_val_macro_f1"])

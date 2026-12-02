@@ -86,9 +86,11 @@ def run_dapt_mlm(
         collate_fn=collator,
         num_workers=2,
         pin_memory=True,
+        persistent_workers=True,
+        prefetch_factor=4,
     )
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01, fused=device.type == "cuda")
     total_steps = len(loader) * epochs
     scheduler = get_cosine_schedule_with_warmup(optimizer, int(0.1 * total_steps), total_steps)
     scaler = torch.amp.GradScaler("cuda", enabled=use_fp16)
