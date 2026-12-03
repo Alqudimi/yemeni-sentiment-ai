@@ -1,0 +1,33 @@
+{
+  "best_single_slug": "marbertv2",
+  "best_single_run": "bench_marbertv2_seed2026",
+  "best_single_test_macro_f1": 0.5313,
+  "best_saudibert_slug": "saudibert",
+  "best_saudibert_run": "bench_saudibert_seed2026",
+  "best_ensemble_method": "weighted_soft_f1_uncalibrated",
+  "best_ensemble_val_macro_f1": 0.6,
+  "best_ensemble_test_macro_f1": 0.5583,
+  "ensemble_beats_single_on_val": true,
+  "ensemble_beats_single_on_test": true,
+  "models_to_publish": [
+    {
+      "repo_name": "yemeni-sentiment-saudibert",
+      "local_dir": "/content/yemeni-sentiment-ai/models/yemeni-sentiment-saudibert",
+      "slug": "saudibert",
+      "run_name": "bench_saudibert_seed2026",
+      "is_ensemble": false
+    },
+    {
+      "repo_name": "yemeni-sentiment-marbertv2",
+      "local_dir": "/content/yemeni-sentiment-ai/models/yemeni-sentiment-marbertv2",
+      "slug": "marbertv2",
+      "run_name": "bench_marbertv2_seed2026",
+      "is_ensemble": false
+    },
+    {
+      "repo_name": "yemeni-sentiment-ensemble",
+      "local_dir": "/content/yemeni-sentiment-ai/models/yemeni-sentiment-ensemble",
+      "is_ensemble": true
+    }
+  ]
+}
