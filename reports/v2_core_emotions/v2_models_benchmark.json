@@ -1,0 +1,17 @@
+[
+  {
+    "run_name": "v2_marbertv2_seed42",
+    "slug": "marbertv2",
+    "model_name": "UBC-NLP/MARBERTv2",
+    "license": "apache-2.0 (UBC-NLP academic research)",
+    "val_acc": 0.9422,
+    "val_macro_f1": 0.9009,
+    "test_acc": 0.9504,
+    "test_macro_f1": 0.9207,
+    "test_mcc": 0.9192,
+    "test_ece": 0.0249,
+    "test_all4e_acc": 0.9061,
+    "temperature": 1.181,
+    "train_seconds": 785.5
+  }
+]
