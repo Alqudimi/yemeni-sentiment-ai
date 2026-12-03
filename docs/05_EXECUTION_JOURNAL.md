@@ -13,13 +13,14 @@
 | **Phase 6.1–6.2: مقارنة المعالجة والطول** | `src/run_experiments.py --stage prep_ablation` — 4 استراتيجيات نصية + 3 أطوال (`96/128/256`) على `SaudiBERT` (Val فقط) + تسريع 3.4× | 36.5 دقيقة (2193s) | فازت **`conservative` (`0.5609`)** على `raw` (`0.5365`) و`moderate` (`0.5362`) و`broad` (`0.5594`)؛ و**`max_length=128`** |
 | **Phase 6.3: Optuna HPO** | `src/optimize.py` — 6 تجارب TPE عبر SQLite على `SaudiBERT` (Val Macro F1 فقط) | 31.8 دقيقة (1908s) | أفضل تجربة Trial #4: **`val_macro_f1 = 0.5741`** (`lr=4.60e-5`, `bs=64`, `dropout=0.2`, `head_mult=5`, `cosine`) |
 | **Phase 8: تقنيات Fine-Tuning المتقدمة** | `src/run_experiments.py --stage advanced_ft` + `src/domain_adapt.py` — 5 دوال خسارة + LoRA + Gradual Unfreezing + Freeze-6 + Train-Only DAPT-MLM (`bs=32x4`) | 54.3 دقيقة (3260s) | فازت **`focal_loss` (`0.5663`, BalAcc `0.5907`)**؛ `gradual_unfreeze=0.5679`, `freeze_bottom_6=0.5670`, `LoRA(1.84%)=0.5602`؛ DAPT-MLM (`-0.0010` Macro F1، `+0.0023` WF1) |
-| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | 90.5 دقيقة (5432s) | جارٍ التنفيذ الآن على Tesla T4 GPU... |
+| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | 90.5 دقيقة (5432s) | اكتمل التقييم الكامل على Test المعزول! |
 | **Phases 9–17: Ensemble + Error Analysis + HF Hub** | `src/ensemble.py` + `src/evaluate.py` + `src/verify_live_inference.py` + `src/upload.py` + `src/generate_final_report.py` | مجدول تلقائيًا | مجدول تلقائيًا فور انتهاء Benchmark |
 
 ## سجل التزامات GitHub (Full Traceability Log)
 
 | Commit | Timestamp | Description |
 |---|---|---|
+| `e2d1385` | 2026-12-03 19:49 | Phase 7 benchmark: bench_arabertv02_seed2026 complete (val_macro_f1=0.5408, test_macro_f1=0.5134) |
 | `74ed820` | 2026-12-03 19:46 | Ignore v2 binary checkpoints, parquet splits, and logit .npy arrays in .gitignore |
 | `57a7579` | 2026-12-03 19:46 | Add v2 SOTA 4-Core-Emotion pipeline (Cleanlab+OOF audit, Multi-Sample Dropout, Multi-Task Aux, R-Drop, AWP, EMA, Level-2 Stacking) |
 | `188105f` | 2026-12-03 19:41 | Phase 7 benchmark: bench_arabertv02_seed102 complete (val_macro_f1=0.5436, test_macro_f1=0.5218) |
@@ -44,4 +45,3 @@
 | `df0b355` | 2026-12-02 20:28 | Fix unescaped f-string braces caught by uvx ruff in generate_final_report.py, optimize uv CI, and sync gradual_unfreeze result |
 | `094ffed` | 2026-12-02 20:26 | Configure uv environment management (pyproject.toml, uv.lock, .python-version, uv CI) and sync LoRA result (val_macro_f1=0.5600) |
 | `cc4f6d1` | 2026-12-02 20:13 | Sync Phase 8 loss/imbalance ablations (all 5 completed, focal_loss winner=0.5663) after resolving peft/torchao mismatch |
-| `15fcedc` | 2026-12-02 20:09 | Polish GitHub repo (README, LICENSE, GitHub Actions CI, topics) and sync latest Phase 8 metrics |

@@ -1,0 +1,466 @@
+{
+  "protocol": {
+    "text_col": "text_conservative",
+    "max_length": 128,
+    "loss_strategy": "focal_loss",
+    "seeds": [
+      42,
+      102,
+      2026
+    ]
+  },
+  "models": {
+    "saudibert": {
+      "model_id": "faisalq/SaudiBERT",
+      "n_seeds": 3,
+      "val_macro_f1": {
+        "mean": 0.5677,
+        "std": 0.006,
+        "ci95": 0.015
+      },
+      "test_macro_f1": {
+        "mean": 0.5288,
+        "std": 0.0051,
+        "ci95": 0.0126
+      },
+      "test_weighted_f1": {
+        "mean": 0.6807,
+        "std": 0.0042,
+        "ci95": 0.0105
+      },
+      "test_accuracy": {
+        "mean": 0.6794,
+        "std": 0.0031,
+        "ci95": 0.0077
+      },
+      "test_balanced_accuracy": {
+        "mean": 0.556,
+        "std": 0.0043,
+        "ci95": 0.0108
+      },
+      "test_mcc": {
+        "mean": 0.6162,
+        "std": 0.0034,
+        "ci95": 0.0084
+      },
+      "test_any_label_accuracy": {
+        "mean": 0.7507,
+        "std": 0.0041,
+        "ci95": 0.0101
+      },
+      "test_ece_raw": {
+        "mean": 0.021,
+        "std": 0.0025,
+        "ci95": 0.0062
+      },
+      "test_ece_cal": {
+        "mean": 0.0215,
+        "std": 0.003,
+        "ci95": 0.0075
+      },
+      "test_samples_per_sec_mean": 2508.4,
+      "best_val_seed_run": "bench_saudibert_seed2026",
+      "runs": [
+        {
+          "run_name": "bench_saudibert_seed42",
+          "model_id": "faisalq/SaudiBERT",
+          "seed": 42,
+          "best_epoch": 3,
+          "temperature": 1.0118,
+          "val_macro_f1": 0.5625,
+          "test_macro_f1": 0.5278,
+          "test_weighted_f1": 0.6829,
+          "test_accuracy": 0.6803,
+          "test_balanced_accuracy": 0.5584,
+          "test_mcc": 0.6178,
+          "test_any_label_accuracy": 0.7512,
+          "test_roc_auc_macro": 0.9586,
+          "test_pr_auc_macro": 0.5573,
+          "test_ece_raw": 0.02,
+          "test_ece_cal": 0.0206,
+          "test_samples_per_sec": 2510.4,
+          "train_seconds": 490.6
+        },
+        {
+          "run_name": "bench_saudibert_seed102",
+          "model_id": "faisalq/SaudiBERT",
+          "seed": 102,
+          "best_epoch": 3,
+          "temperature": 1.0047,
+          "val_macro_f1": 0.5662,
+          "test_macro_f1": 0.5243,
+          "test_weighted_f1": 0.6758,
+          "test_accuracy": 0.6759,
+          "test_balanced_accuracy": 0.551,
+          "test_mcc": 0.6123,
+          "test_any_label_accuracy": 0.7464,
+          "test_roc_auc_macro": 0.9561,
+          "test_pr_auc_macro": 0.5548,
+          "test_ece_raw": 0.0239,
+          "test_ece_cal": 0.0249,
+          "test_samples_per_sec": 2512.3,
+          "train_seconds": 469.7
+        },
+        {
+          "run_name": "bench_saudibert_seed2026",
+          "model_id": "faisalq/SaudiBERT",
+          "seed": 2026,
+          "best_epoch": 4,
+          "temperature": 1.0587,
+          "val_macro_f1": 0.5743,
+          "test_macro_f1": 0.5343,
+          "test_weighted_f1": 0.6833,
+          "test_accuracy": 0.6819,
+          "test_balanced_accuracy": 0.5586,
+          "test_mcc": 0.6184,
+          "test_any_label_accuracy": 0.7545,
+          "test_roc_auc_macro": 0.9582,
+          "test_pr_auc_macro": 0.558,
+          "test_ece_raw": 0.0192,
+          "test_ece_cal": 0.0191,
+          "test_samples_per_sec": 2502.6,
+          "train_seconds": 511.6
+        }
+      ]
+    },
+    "marbertv2": {
+      "model_id": "UBC-NLP/MARBERTv2",
+      "n_seeds": 3,
+      "val_macro_f1": {
+        "mean": 0.5681,
+        "std": 0.0041,
+        "ci95": 0.0102
+      },
+      "test_macro_f1": {
+        "mean": 0.5341,
+        "std": 0.0025,
+        "ci95": 0.0062
+      },
+      "test_weighted_f1": {
+        "mean": 0.6904,
+        "std": 0.0011,
+        "ci95": 0.0027
+      },
+      "test_accuracy": {
+        "mean": 0.6873,
+        "std": 0.0007,
+        "ci95": 0.0018
+      },
+      "test_balanced_accuracy": {
+        "mean": 0.5594,
+        "std": 0.0012,
+        "ci95": 0.0029
+      },
+      "test_mcc": {
+        "mean": 0.6267,
+        "std": 0.0007,
+        "ci95": 0.0016
+      },
+      "test_any_label_accuracy": {
+        "mean": 0.7586,
+        "std": 0.0002,
+        "ci95": 0.0004
+      },
+      "test_ece_raw": {
+        "mean": 0.0333,
+        "std": 0.0012,
+        "ci95": 0.0029
+      },
+      "test_ece_cal": {
+        "mean": 0.0238,
+        "std": 0.0035,
+        "ci95": 0.0086
+      },
+      "test_samples_per_sec_mean": 2500.6,
+      "best_val_seed_run": "bench_marbertv2_seed2026",
+      "runs": [
+        {
+          "run_name": "bench_marbertv2_seed42",
+          "model_id": "UBC-NLP/MARBERTv2",
+          "seed": 42,
+          "best_epoch": 4,
+          "temperature": 1.1063,
+          "val_macro_f1": 0.5678,
+          "test_macro_f1": 0.5349,
+          "test_weighted_f1": 0.6895,
+          "test_accuracy": 0.6865,
+          "test_balanced_accuracy": 0.5604,
+          "test_mcc": 0.626,
+          "test_any_label_accuracy": 0.7585,
+          "test_roc_auc_macro": 0.9515,
+          "test_pr_auc_macro": 0.5736,
+          "test_ece_raw": 0.0346,
+          "test_ece_cal": 0.0252,
+          "test_samples_per_sec": 2573.1,
+          "train_seconds": 586.6
+        },
+        {
+          "run_name": "bench_marbertv2_seed102",
+          "model_id": "UBC-NLP/MARBERTv2",
+          "seed": 102,
+          "best_epoch": 4,
+          "temperature": 1.1043,
+          "val_macro_f1": 0.5641,
+          "test_macro_f1": 0.5361,
+          "test_weighted_f1": 0.69,
+          "test_accuracy": 0.6875,
+          "test_balanced_accuracy": 0.5597,
+          "test_mcc": 0.6267,
+          "test_any_label_accuracy": 0.7586,
+          "test_roc_auc_macro": 0.954,
+          "test_pr_auc_macro": 0.5698,
+          "test_ece_raw": 0.0331,
+          "test_ece_cal": 0.0264,
+          "test_samples_per_sec": 2427.3,
+          "train_seconds": 460.9
+        },
+        {
+          "run_name": "bench_marbertv2_seed2026",
+          "model_id": "UBC-NLP/MARBERTv2",
+          "seed": 2026,
+          "best_epoch": 4,
+          "temperature": 1.0949,
+          "val_macro_f1": 0.5723,
+          "test_macro_f1": 0.5313,
+          "test_weighted_f1": 0.6916,
+          "test_accuracy": 0.6879,
+          "test_balanced_accuracy": 0.5581,
+          "test_mcc": 0.6273,
+          "test_any_label_accuracy": 0.7588,
+          "test_roc_auc_macro": 0.9565,
+          "test_pr_auc_macro": 0.5671,
+          "test_ece_raw": 0.0323,
+          "test_ece_cal": 0.0199,
+          "test_samples_per_sec": 2501.4,
+          "train_seconds": 474.2
+        }
+      ]
+    },
+    "camelbert_mix": {
+      "model_id": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+      "n_seeds": 3,
+      "val_macro_f1": {
+        "mean": 0.5334,
+        "std": 0.004,
+        "ci95": 0.0098
+      },
+      "test_macro_f1": {
+        "mean": 0.4948,
+        "std": 0.0041,
+        "ci95": 0.0102
+      },
+      "test_weighted_f1": {
+        "mean": 0.6573,
+        "std": 0.0026,
+        "ci95": 0.0063
+      },
+      "test_accuracy": {
+        "mean": 0.6566,
+        "std": 0.002,
+        "ci95": 0.005
+      },
+      "test_balanced_accuracy": {
+        "mean": 0.5123,
+        "std": 0.0055,
+        "ci95": 0.0138
+      },
+      "test_mcc": {
+        "mean": 0.5871,
+        "std": 0.002,
+        "ci95": 0.005
+      },
+      "test_any_label_accuracy": {
+        "mean": 0.7271,
+        "std": 0.0011,
+        "ci95": 0.0028
+      },
+      "test_ece_raw": {
+        "mean": 0.0318,
+        "std": 0.0058,
+        "ci95": 0.0144
+      },
+      "test_ece_cal": {
+        "mean": 0.0285,
+        "std": 0.0042,
+        "ci95": 0.0105
+      },
+      "test_samples_per_sec_mean": 2342.8,
+      "best_val_seed_run": "bench_camelbert_mix_seed42",
+      "runs": [
+        {
+          "run_name": "bench_camelbert_mix_seed42",
+          "model_id": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+          "seed": 42,
+          "best_epoch": 4,
+          "temperature": 1.0272,
+          "val_macro_f1": 0.5377,
+          "test_macro_f1": 0.4985,
+          "test_weighted_f1": 0.6599,
+          "test_accuracy": 0.6589,
+          "test_balanced_accuracy": 0.5155,
+          "test_mcc": 0.5894,
+          "test_any_label_accuracy": 0.7284,
+          "test_roc_auc_macro": 0.946,
+          "test_pr_auc_macro": 0.5333,
+          "test_ece_raw": 0.031,
+          "test_ece_cal": 0.0304,
+          "test_samples_per_sec": 2338.7,
+          "train_seconds": 382.3
+        },
+        {
+          "run_name": "bench_camelbert_mix_seed102",
+          "model_id": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+          "seed": 102,
+          "best_epoch": 3,
+          "temperature": 0.9691,
+          "val_macro_f1": 0.5299,
+          "test_macro_f1": 0.4904,
+          "test_weighted_f1": 0.6573,
+          "test_accuracy": 0.6559,
+          "test_balanced_accuracy": 0.5059,
+          "test_mcc": 0.5863,
+          "test_any_label_accuracy": 0.7264,
+          "test_roc_auc_macro": 0.9474,
+          "test_pr_auc_macro": 0.5246,
+          "test_ece_raw": 0.038,
+          "test_ece_cal": 0.0314,
+          "test_samples_per_sec": 2433.0,
+          "train_seconds": 370.6
+        },
+        {
+          "run_name": "bench_camelbert_mix_seed2026",
+          "model_id": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+          "seed": 2026,
+          "best_epoch": 3,
+          "temperature": 0.9805,
+          "val_macro_f1": 0.5326,
+          "test_macro_f1": 0.4956,
+          "test_weighted_f1": 0.6548,
+          "test_accuracy": 0.6551,
+          "test_balanced_accuracy": 0.5155,
+          "test_mcc": 0.5856,
+          "test_any_label_accuracy": 0.7265,
+          "test_roc_auc_macro": 0.9424,
+          "test_pr_auc_macro": 0.5227,
+          "test_ece_raw": 0.0265,
+          "test_ece_cal": 0.0236,
+          "test_samples_per_sec": 2256.8,
+          "train_seconds": 380.6
+        }
+      ]
+    },
+    "arabertv02": {
+      "model_id": "aubmindlab/bert-base-arabertv02",
+      "n_seeds": 3,
+      "val_macro_f1": {
+        "mean": 0.542,
+        "std": 0.0014,
+        "ci95": 0.0036
+      },
+      "test_macro_f1": {
+        "mean": 0.5154,
+        "std": 0.0056,
+        "ci95": 0.014
+      },
+      "test_weighted_f1": {
+        "mean": 0.6641,
+        "std": 0.0016,
+        "ci95": 0.004
+      },
+      "test_accuracy": {
+        "mean": 0.6607,
+        "std": 0.0019,
+        "ci95": 0.0047
+      },
+      "test_balanced_accuracy": {
+        "mean": 0.5563,
+        "std": 0.0096,
+        "ci95": 0.0239
+      },
+      "test_mcc": {
+        "mean": 0.5949,
+        "std": 0.0019,
+        "ci95": 0.0046
+      },
+      "test_any_label_accuracy": {
+        "mean": 0.7306,
+        "std": 0.0019,
+        "ci95": 0.0048
+      },
+      "test_ece_raw": {
+        "mean": 0.0428,
+        "std": 0.0038,
+        "ci95": 0.0094
+      },
+      "test_ece_cal": {
+        "mean": 0.03,
+        "std": 0.0053,
+        "ci95": 0.0131
+      },
+      "test_samples_per_sec_mean": 2350.7,
+      "best_val_seed_run": "bench_arabertv02_seed102",
+      "runs": [
+        {
+          "run_name": "bench_arabertv02_seed42",
+          "model_id": "aubmindlab/bert-base-arabertv02",
+          "seed": 42,
+          "best_epoch": 4,
+          "temperature": 0.9145,
+          "val_macro_f1": 0.5416,
+          "test_macro_f1": 0.5111,
+          "test_weighted_f1": 0.6654,
+          "test_accuracy": 0.6622,
+          "test_balanced_accuracy": 0.5492,
+          "test_mcc": 0.5968,
+          "test_any_label_accuracy": 0.7315,
+          "test_roc_auc_macro": 0.9503,
+          "test_pr_auc_macro": 0.541,
+          "test_ece_raw": 0.0385,
+          "test_ece_cal": 0.0239,
+          "test_samples_per_sec": 2412.6,
+          "train_seconds": 439.0
+        },
+        {
+          "run_name": "bench_arabertv02_seed102",
+          "model_id": "aubmindlab/bert-base-arabertv02",
+          "seed": 102,
+          "best_epoch": 4,
+          "temperature": 0.9322,
+          "val_macro_f1": 0.5436,
+          "test_macro_f1": 0.5218,
+          "test_weighted_f1": 0.6623,
+          "test_accuracy": 0.6586,
+          "test_balanced_accuracy": 0.5673,
+          "test_mcc": 0.5931,
+          "test_any_label_accuracy": 0.7284,
+          "test_roc_auc_macro": 0.9512,
+          "test_pr_auc_macro": 0.5456,
+          "test_ece_raw": 0.044,
+          "test_ece_cal": 0.0329,
+          "test_samples_per_sec": 2328.2,
+          "train_seconds": 426.9
+        },
+        {
+          "run_name": "bench_arabertv02_seed2026",
+          "model_id": "aubmindlab/bert-base-arabertv02",
+          "seed": 2026,
+          "best_epoch": 4,
+          "temperature": 0.9257,
+          "val_macro_f1": 0.5408,
+          "test_macro_f1": 0.5134,
+          "test_weighted_f1": 0.6645,
+          "test_accuracy": 0.6614,
+          "test_balanced_accuracy": 0.5525,
+          "test_mcc": 0.5948,
+          "test_any_label_accuracy": 0.7319,
+          "test_roc_auc_macro": 0.9495,
+          "test_pr_auc_macro": 0.5415,
+          "test_ece_raw": 0.0458,
+          "test_ece_cal": 0.0332,
+          "test_samples_per_sec": 2311.3,
+          "train_seconds": 439.4
+        }
+      ]
+    }
+  }
+}
