@@ -1,0 +1,41 @@
+[
+  {
+    "uploaded": true,
+    "repo_id": "eng7mi/yemeni-sentiment-saudibert",
+    "url": "https://huggingface.co/eng7mi/yemeni-sentiment-saudibert",
+    "private": true,
+    "commit_url": "https://huggingface.co/eng7mi/yemeni-sentiment-saudibert/commit/27086bfaf9b7a47e7b55ca79fd9887d7e88647c3",
+    "post_upload_verification": {
+      "passed": true,
+      "sample_output": [
+        {
+          "label": "فخر",
+          "score": 0.6146567463874817
+        }
+      ]
+    }
+  },
+  {
+    "uploaded": true,
+    "repo_id": "eng7mi/yemeni-sentiment-marbertv2",
+    "url": "https://huggingface.co/eng7mi/yemeni-sentiment-marbertv2",
+    "private": true,
+    "commit_url": "https://huggingface.co/eng7mi/yemeni-sentiment-marbertv2/commit/ad0b52a53b64178e91757d55820493ffa2a8970f",
+    "post_upload_verification": {
+      "passed": true,
+      "sample_output": [
+        {
+          "label": "فخر",
+          "score": 0.8637208342552185
+        }
+      ]
+    }
+  },
+  {
+    "uploaded": true,
+    "repo_id": "eng7mi/yemeni-sentiment-ensemble",
+    "url": "https://huggingface.co/eng7mi/yemeni-sentiment-ensemble",
+    "private": true,
+    "commit_url": "https://huggingface.co/eng7mi/yemeni-sentiment-ensemble/commit/ed152a61fb968bc560eed0ddd4a30c714c362edd"
+  }
+]

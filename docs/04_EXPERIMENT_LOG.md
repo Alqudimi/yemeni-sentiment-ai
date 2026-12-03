@@ -1,6 +1,6 @@
 # 04 — سجل التجارب الكامل (Live Experiment Ledger)
 
-> آخر تحديث تلقائي: `2026-12-03 19:50 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
+> آخر تحديث تلقائي: `2026-12-03 19:53 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
 
 | Run Name | Model | Text | FT Mode | Loss | MaxLen | Seed | Val Macro F1 | Val WF1 | Val Acc | Val ECE (Cal) | Test Macro F1 | Test Acc | Time |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

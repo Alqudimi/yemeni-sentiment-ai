@@ -1,7 +1,7 @@
 ---
 language:
   - ar
-license: apache-2.0 (UBC-NLP academic research)
+license: apache-2.0
 base_model: UBC-NLP/MARBERTv2
 datasets:
   - eng7mi/yemeni-sentiment

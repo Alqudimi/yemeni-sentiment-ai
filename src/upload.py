@@ -37,7 +37,21 @@ def build_bilingual_model_card(
     is_ensemble: bool = False,
 ) -> str:
     """Generate a thorough, strictly evidence-backed bilingual (EN + AR) Hugging Face Model Card."""
-    effective_license = "cc-by-nc-4.0" if "saudi" in base_model.lower() else (base_license or "other")
+    bl_low = (base_license or "").lower()
+    if "saudi" in base_model.lower() or "cc-by-nc-4.0" in bl_low:
+        effective_license = "cc-by-nc-4.0"
+    elif "apache-2.0" in bl_low:
+        effective_license = "apache-2.0"
+    elif bl_low.startswith("mit"):
+        effective_license = "mit"
+    else:
+        effective_license = "other"
+
+    base_models_yaml = (
+        "\n".join(f"  - {m.strip()}" for m in base_model.split("+") if m.strip())
+        if "+" in base_model
+        else f"  - {base_model.strip()}"
+    )
     mf1 = test_metrics.get("macro_f1", 0.0)
     wf1 = test_metrics.get("weighted_f1", 0.0)
     acc = test_metrics.get("accuracy", 0.0)
@@ -67,7 +81,8 @@ def build_bilingual_model_card(
 language:
   - ar
 license: {effective_license}
-base_model: {base_model}
+base_model:
+{base_models_yaml}
 datasets:
   - eng7mi/yemeni-sentiment
 tags:

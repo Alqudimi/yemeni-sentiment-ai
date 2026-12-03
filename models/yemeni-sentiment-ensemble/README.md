@@ -2,7 +2,10 @@
 language:
   - ar
 license: cc-by-nc-4.0
-base_model: UBC-NLP/MARBERTv2 + faisalq/SaudiBERT + aubmindlab/bert-base-arabertv02
+base_model:
+  - UBC-NLP/MARBERTv2
+  - faisalq/SaudiBERT
+  - aubmindlab/bert-base-arabertv02
 datasets:
   - eng7mi/yemeni-sentiment
 tags:

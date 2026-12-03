@@ -1,0 +1,458 @@
+[
+  {
+    "expected_hint": "حب/إعجاب / فخر",
+    "text": "الله يسعدكم والله مسلسل روعة وكفو يا أهل اليمن رفعتم الراس",
+    "single_pred": "فخر",
+    "single_conf": 0.792449,
+    "single_top3": [
+      {
+        "label": "فخر",
+        "score": 0.792449
+      },
+      {
+        "label": "حب/إعجاب",
+        "score": 0.185505
+      },
+      {
+        "label": "فرح",
+        "score": 0.008422
+      }
+    ],
+    "hf_pipeline_pred": "فخر",
+    "hf_pipeline_score": 0.8192,
+    "ensemble_pred": "فخر",
+    "ensemble_conf": 0.73559,
+    "ensemble_top3": [
+      {
+        "label": "فخر",
+        "score": 0.73559
+      },
+      {
+        "label": "حب/إعجاب",
+        "score": 0.24362
+      },
+      {
+        "label": "فرح",
+        "score": 0.009932
+      }
+    ]
+  },
+  {
+    "expected_hint": "غضب",
+    "text": "حسبنا الله ونعم الوكيل على كل فاسد وظالم دمر البلاد وجوع العباد",
+    "single_pred": "غضب",
+    "single_conf": 0.908707,
+    "single_top3": [
+      {
+        "label": "غضب",
+        "score": 0.908707
+      },
+      {
+        "label": "كراهية/احتقار",
+        "score": 0.070386
+      },
+      {
+        "label": "محايد",
+        "score": 0.005092
+      }
+    ],
+    "hf_pipeline_pred": "غضب",
+    "hf_pipeline_score": 0.9312,
+    "ensemble_pred": "غضب",
+    "ensemble_conf": 0.914122,
+    "ensemble_top3": [
+      {
+        "label": "غضب",
+        "score": 0.914122
+      },
+      {
+        "label": "كراهية/احتقار",
+        "score": 0.047914
+      },
+      {
+        "label": "إحباط/يأس",
+        "score": 0.014776
+      }
+    ]
+  },
+  {
+    "expected_hint": "سخرية",
+    "text": "ههه قالك بيحلوا مشكلة الكهرباء والغاز ذلحين، احلم يا مسكين",
+    "single_pred": "سخرية",
+    "single_conf": 0.9213,
+    "single_top3": [
+      {
+        "label": "سخرية",
+        "score": 0.9213
+      },
+      {
+        "label": "فرح",
+        "score": 0.035148
+      },
+      {
+        "label": "غضب",
+        "score": 0.021368
+      }
+    ],
+    "hf_pipeline_pred": "سخرية",
+    "hf_pipeline_score": 0.945,
+    "ensemble_pred": "سخرية",
+    "ensemble_conf": 0.90331,
+    "ensemble_top3": [
+      {
+        "label": "سخرية",
+        "score": 0.90331
+      },
+      {
+        "label": "فرح",
+        "score": 0.037508
+      },
+      {
+        "label": "غضب",
+        "score": 0.023289
+      }
+    ]
+  },
+  {
+    "expected_hint": "نفي + خيبة أمل",
+    "text": "ما نشتي هذا الكلام الفاضي، كنا نأمل خير بس للأسف خربتوها",
+    "single_pred": "خيبة أمل",
+    "single_conf": 0.912038,
+    "single_top3": [
+      {
+        "label": "خيبة أمل",
+        "score": 0.912038
+      },
+      {
+        "label": "إحباط/يأس",
+        "score": 0.045714
+      },
+      {
+        "label": "غضب",
+        "score": 0.016986
+      }
+    ],
+    "hf_pipeline_pred": "خيبة أمل",
+    "hf_pipeline_score": 0.9376,
+    "ensemble_pred": "خيبة أمل",
+    "ensemble_conf": 0.877325,
+    "ensemble_top3": [
+      {
+        "label": "خيبة أمل",
+        "score": 0.877325
+      },
+      {
+        "label": "إحباط/يأس",
+        "score": 0.057942
+      },
+      {
+        "label": "غضب",
+        "score": 0.042425
+      }
+    ]
+  },
+  {
+    "expected_hint": "حزن",
+    "text": "والله خبر يفجع القلب الله يرحمه ويغفر له ويسكنه فسيح جناته",
+    "single_pred": "حزن",
+    "single_conf": 0.883447,
+    "single_top3": [
+      {
+        "label": "حزن",
+        "score": 0.883447
+      },
+      {
+        "label": "تعاطف",
+        "score": 0.093335
+      },
+      {
+        "label": "خوف",
+        "score": 0.003771
+      }
+    ],
+    "hf_pipeline_pred": "حزن",
+    "hf_pipeline_score": 0.9086,
+    "ensemble_pred": "حزن",
+    "ensemble_conf": 0.859269,
+    "ensemble_top3": [
+      {
+        "label": "حزن",
+        "score": 0.859269
+      },
+      {
+        "label": "تعاطف",
+        "score": 0.089859
+      },
+      {
+        "label": "خوف",
+        "score": 0.027619
+      }
+    ]
+  },
+  {
+    "expected_hint": "امتنان",
+    "text": "مشكورين وما قصرتوا يا نشامى الله يجزيكم كل خير ويكتب أجركم",
+    "single_pred": "امتنان",
+    "single_conf": 0.930524,
+    "single_top3": [
+      {
+        "label": "امتنان",
+        "score": 0.930524
+      },
+      {
+        "label": "حب/إعجاب",
+        "score": 0.033531
+      },
+      {
+        "label": "محايد",
+        "score": 0.013039
+      }
+    ],
+    "hf_pipeline_pred": "امتنان",
+    "hf_pipeline_score": 0.9528,
+    "ensemble_pred": "امتنان",
+    "ensemble_conf": 0.930785,
+    "ensemble_top3": [
+      {
+        "label": "امتنان",
+        "score": 0.930785
+      },
+      {
+        "label": "حب/إعجاب",
+        "score": 0.020412
+      },
+      {
+        "label": "محايد",
+        "score": 0.0137
+      }
+    ]
+  },
+  {
+    "expected_hint": "أمل/تفاؤل",
+    "text": "بإذن الله القادم أجمل وربي بيفرجها على اليمن وأهله قريبًا",
+    "single_pred": "أمل/تفاؤل",
+    "single_conf": 0.938633,
+    "single_top3": [
+      {
+        "label": "أمل/تفاؤل",
+        "score": 0.938633
+      },
+      {
+        "label": "محايد",
+        "score": 0.02922
+      },
+      {
+        "label": "تعاطف",
+        "score": 0.010713
+      }
+    ],
+    "hf_pipeline_pred": "أمل/تفاؤل",
+    "hf_pipeline_score": 0.959,
+    "ensemble_pred": "أمل/تفاؤل",
+    "ensemble_conf": 0.956275,
+    "ensemble_top3": [
+      {
+        "label": "أمل/تفاؤل",
+        "score": 0.956275
+      },
+      {
+        "label": "محايد",
+        "score": 0.019158
+      },
+      {
+        "label": "تعاطف",
+        "score": 0.006835
+      }
+    ]
+  },
+  {
+    "expected_hint": "قلق / خوف",
+    "text": "الله يستر لوين وصل بنا الحال والله إني خايف من اللي جاي",
+    "single_pred": "خوف",
+    "single_conf": 0.748794,
+    "single_top3": [
+      {
+        "label": "خوف",
+        "score": 0.748794
+      },
+      {
+        "label": "قلق",
+        "score": 0.231528
+      },
+      {
+        "label": "دهشة",
+        "score": 0.006299
+      }
+    ],
+    "hf_pipeline_pred": "خوف",
+    "hf_pipeline_score": 0.7741,
+    "ensemble_pred": "خوف",
+    "ensemble_conf": 0.754743,
+    "ensemble_top3": [
+      {
+        "label": "خوف",
+        "score": 0.754743
+      },
+      {
+        "label": "قلق",
+        "score": 0.230648
+      },
+      {
+        "label": "حزن",
+        "score": 0.003833
+      }
+    ]
+  },
+  {
+    "expected_hint": "فرح",
+    "text": "ألف مبروك الفوز والله موتني ضحك وأسعدتونا اليوم",
+    "single_pred": "فرح",
+    "single_conf": 0.93608,
+    "single_top3": [
+      {
+        "label": "فرح",
+        "score": 0.93608
+      },
+      {
+        "label": "سخرية",
+        "score": 0.038285
+      },
+      {
+        "label": "حب/إعجاب",
+        "score": 0.008633
+      }
+    ],
+    "hf_pipeline_pred": "فرح",
+    "hf_pipeline_score": 0.9557,
+    "ensemble_pred": "فرح",
+    "ensemble_conf": 0.945252,
+    "ensemble_top3": [
+      {
+        "label": "فرح",
+        "score": 0.945252
+      },
+      {
+        "label": "سخرية",
+        "score": 0.036811
+      },
+      {
+        "label": "حب/إعجاب",
+        "score": 0.006195
+      }
+    ]
+  },
+  {
+    "expected_hint": "دهشة",
+    "text": "بالله من صدق هذا الكلام؟ مش معقول اللي صار!",
+    "single_pred": "دهشة",
+    "single_conf": 0.949804,
+    "single_top3": [
+      {
+        "label": "دهشة",
+        "score": 0.949804
+      },
+      {
+        "label": "محايد",
+        "score": 0.012315
+      },
+      {
+        "label": "سخرية",
+        "score": 0.010239
+      }
+    ],
+    "hf_pipeline_pred": "دهشة",
+    "hf_pipeline_score": 0.9683,
+    "ensemble_pred": "دهشة",
+    "ensemble_conf": 0.96045,
+    "ensemble_top3": [
+      {
+        "label": "دهشة",
+        "score": 0.96045
+      },
+      {
+        "label": "محايد",
+        "score": 0.011931
+      },
+      {
+        "label": "سخرية",
+        "score": 0.007053
+      }
+    ]
+  },
+  {
+    "expected_hint": "تعاطف",
+    "text": "حرام والله تقطع قلبي عليه الله يشفيه ويعافيه ويصبر أهله",
+    "single_pred": "تعاطف",
+    "single_conf": 0.500364,
+    "single_top3": [
+      {
+        "label": "تعاطف",
+        "score": 0.500364
+      },
+      {
+        "label": "حزن",
+        "score": 0.475986
+      },
+      {
+        "label": "غضب",
+        "score": 0.004788
+      }
+    ],
+    "hf_pipeline_pred": "تعاطف",
+    "hf_pipeline_score": 0.5068,
+    "ensemble_pred": "تعاطف",
+    "ensemble_conf": 0.640217,
+    "ensemble_top3": [
+      {
+        "label": "تعاطف",
+        "score": 0.640217
+      },
+      {
+        "label": "حزن",
+        "score": 0.338556
+      },
+      {
+        "label": "قلق",
+        "score": 0.00394
+      }
+    ]
+  },
+  {
+    "expected_hint": "محايد",
+    "text": "نشتي نعرف متى موعد عرض الحلقة القادمة وعلى أي قناة",
+    "single_pred": "محايد",
+    "single_conf": 0.798751,
+    "single_top3": [
+      {
+        "label": "محايد",
+        "score": 0.798751
+      },
+      {
+        "label": "أمل/تفاؤل",
+        "score": 0.16981
+      },
+      {
+        "label": "حب/إعجاب",
+        "score": 0.00987
+      }
+    ],
+    "hf_pipeline_pred": "محايد",
+    "hf_pipeline_score": 0.8282,
+    "ensemble_pred": "محايد",
+    "ensemble_conf": 0.862151,
+    "ensemble_top3": [
+      {
+        "label": "محايد",
+        "score": 0.862151
+      },
+      {
+        "label": "أمل/تفاؤل",
+        "score": 0.099489
+      },
+      {
+        "label": "قلق",
+        "score": 0.015397
+      }
+    ]
+  }
+]

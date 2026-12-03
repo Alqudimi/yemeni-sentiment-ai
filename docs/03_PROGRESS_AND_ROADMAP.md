@@ -1,6 +1,6 @@
 # 03 — خطة العمل الحية: ما تم إنجازه وما تبقى (Live Progress & Roadmap)
 
-> آخر تحديث تلقائي: `2026-12-03 19:50 UTC` | إجمالي التجارب المكتملة والمحفوظة حتى الآن: **33** تجربة.
+> آخر تحديث تلقائي: `2026-12-03 19:53 UTC` | إجمالي التجارب المكتملة والمحفوظة حتى الآن: **33** تجربة.
 
 ## لوحة حالة المراحل (Phases 0–17)
 
@@ -17,6 +17,6 @@
 | [x] | **Phase 7**: Benchmark النماذج الـ 4 × 3 بذور | اكتمل التقييم متعدد البذور على Test المعزول | `reports/training/phase7_benchmark_results.json` |
 | [x] | **Phase 10**: استئناف Checkpoints | مُثبَت عمليًا عبر انقطاع حقيقي واستئناف كامل (`Model+Opt+Sched+Scaler+RNG`) `[PASS]` | `tests/test_checkpoint_resume.py` |
 | [x] | **Phases 9, 11, 12**: Ensemble + Calibration + Error Analysis | اكتمل — Best Single: `0.5313` | Ensemble: `0.5583` | `reports/final_evaluation/` |
-| [ ] | **Phases 14–15**: الاستدلال والاختبارات | `inference.py` و`tests/test_pipeline.py` جاهزان؛ التحقق النهائي على النموذج المعبّأ يعمل تلقائيًا بعد Packaging | `src/inference.py`, `reports/final_evaluation/live_yemeni_predictions.json` |
-| [ ] | **Phase 13**: النشر على Hugging Face (`eng7mi`) | الحساب `eng7mi` مصادق عليه وجاهز؛ الرفع التلقائي مجدول فور اكتمال Packaging | `models/upload_results.json`, `models/*/README.md` |
-| [ ] | **Phase 17**: التقرير النهائي (18 سؤالًا) | يتولّد تلقائيًا فور النشر مع كل الأرقام والروابط الفعلية | `reports/final_evaluation/FINAL_RESEARCH_REPORT.md` |
+| [x] | **Phases 14–15**: الاستدلال والاختبارات | `inference.py` و`tests/test_pipeline.py` جاهزان؛ التحقق النهائي على النموذج المعبّأ يعمل تلقائيًا بعد Packaging | `src/inference.py`, `reports/final_evaluation/live_yemeni_predictions.json` |
+| [x] | **Phase 13**: النشر على Hugging Face (`eng7mi`) | تم النشر والتحقق من إعادة التحميل بنجاح! | `models/upload_results.json`, `models/*/README.md` |
+| [x] | **Phase 17**: التقرير النهائي (18 سؤالًا) | مكتمل ومرفوع إلى GitHub | `reports/final_evaluation/FINAL_RESEARCH_REPORT.md` |

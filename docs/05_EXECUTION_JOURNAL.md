@@ -1,6 +1,6 @@
 # 05 — سجل التنفيذ الزمني والمنهجي خطوة بخطوة (Execution Journal: How, How Long & What Result)
 
-> آخر تحديث تلقائي: `2026-12-03 19:50 UTC` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **213.2 دقيقة (12793 ثانية)** عبر **33 تجربة مكتملة**.
+> آخر تحديث تلقائي: `2026-12-03 19:53 UTC` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **213.2 دقيقة (12793 ثانية)** عبر **33 تجربة مكتملة**.
 
 ## ملخص المراحل: كيف نُفّذت، كم استغرقت، وماذا كانت النتيجة؟
 
@@ -20,6 +20,7 @@
 
 | Commit | Timestamp | Description |
 |---|---|---|
+| `02572ca` | 2026-12-03 19:50 | Phases 9-13: Ensemble (0.5583) vs Best Single (0.5313), Error Analysis & Model Packaging complete |
 | `fbfb138` | 2026-12-03 19:49 | Phase 7: Fair 4-model x 3-seed benchmark complete on isolated Test set |
 | `e2d1385` | 2026-12-03 19:49 | Phase 7 benchmark: bench_arabertv02_seed2026 complete (val_macro_f1=0.5408, test_macro_f1=0.5134) |
 | `74ed820` | 2026-12-03 19:46 | Ignore v2 binary checkpoints, parquet splits, and logit .npy arrays in .gitignore |
@@ -44,4 +45,3 @@
 | `09927b4` | 2026-12-02 20:45 | Phase 8: Advanced FT ablations (loss=focal_loss, LoRA/Freezing/DAPT-MLM) complete |
 | `98d5d1d` | 2026-12-02 20:33 | Sync freeze_bottom_6 result (val_macro_f1=0.5670) and use grad_accum=4 (bs=32x4) for OOM-safe 75k-vocab DAPT-MLM |
 | `df0b355` | 2026-12-02 20:28 | Fix unescaped f-string braces caught by uvx ruff in generate_final_report.py, optimize uv CI, and sync gradual_unfreeze result |
-| `094ffed` | 2026-12-02 20:26 | Configure uv environment management (pyproject.toml, uv.lock, .python-version, uv CI) and sync LoRA result (val_macro_f1=0.5600) |
