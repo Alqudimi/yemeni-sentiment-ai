@@ -423,8 +423,13 @@ def train_and_evaluate(cfg: TrainConfig, overwrite: bool = False) -> dict[str, A
 
     if summary_path.exists() and not overwrite:
         existing = json.loads(summary_path.read_text(encoding="utf-8"))
-        if (not cfg.eval_test) or ("test_metrics" in existing):
-            print(f"[SKIP] Completed run found at {summary_path} (val_macro_f1={existing['best_val_macro_f1']:.4f})")
+        has_val = (run_dir / "val_logits.npy").exists()
+        has_test = (not cfg.eval_test) or (
+            "test_metrics_calibrated" in existing and (run_dir / "test_logits.npy").exists()
+        )
+        has_ckpt = (not cfg.save_best_hf_model) or (best_model_dir / "config.json").exists()
+        if has_val and has_test and has_ckpt:
+            print(f"[SKIP] Completed run & artifacts found at {summary_path} (val_macro_f1={existing['best_val_macro_f1']:.4f})")
             return existing
 
     run_dir.mkdir(parents=True, exist_ok=True)

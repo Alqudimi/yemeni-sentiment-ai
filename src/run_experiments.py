@@ -401,7 +401,7 @@ def stage_advanced_ft() -> dict[str, Any]:
     return results
 
 
-def stage_benchmark(seeds: list[int] = [42, 102, 2026]) -> dict[str, Any]:
+def stage_benchmark(seeds: list[int] = [42, 102, 2026], auto_push: bool = False) -> dict[str, Any]:
     """Phase 7 & Multi-Seed Reliability: Fair 4-Model Benchmark on Identical Splits & Tuned Protocol."""
     hp = _get_best_hparams()
     adv = _load_json(TRAIN_REPORT_DIR / "phase8_advanced_ft_ablations.json")
@@ -489,6 +489,12 @@ def stage_benchmark(seeds: list[int] = [42, 102, 2026]) -> dict[str, Any]:
                     "train_seconds": res["total_train_seconds"],
                 }
             )
+            if auto_push:
+                git_commit_and_push(
+                    f"Phase 7 benchmark: {run_name} complete "
+                    f"(val_macro_f1={res['best_val_macro_f1']:.4f}, "
+                    f"test_macro_f1={res['test_metrics_calibrated']['macro_f1']:.4f})"
+                )
 
     # Aggregate mean, std, 95% CI per architecture
     agg: dict[str, Any] = {}
@@ -812,7 +818,7 @@ def main() -> None:
                 f"Phase 8: Advanced FT ablations (loss={res['selected_loss_strategy']}, LoRA/Freezing/DAPT-MLM) complete"
             )
     if args.stage in ("benchmark", "remaining", "all"):
-        res = stage_benchmark()
+        res = stage_benchmark(auto_push=args.auto_push)
         if args.auto_push:
             git_commit_and_push("Phase 7: Fair 4-model x 3-seed benchmark complete on isolated Test set")
     if args.stage in ("ensemble_and_eval", "remaining", "all"):
