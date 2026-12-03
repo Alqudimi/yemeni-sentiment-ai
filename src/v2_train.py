@@ -196,7 +196,7 @@ class AWP:
             if param.requires_grad and param.grad is not None and "weight" in name and "LayerNorm" not in name and "embeddings" not in name:
                 norm_g = torch.norm(param.grad)
                 norm_w = torch.norm(param.data.detach())
-                if norm_g != 0 and not torch.isnan(norm_g):
+                if norm_g != 0 and torch.isfinite(norm_g) and torch.isfinite(norm_w):
                     self.backup[name] = param.data.clone()
                     r_at = self.adv_lr * param.grad / (norm_g + eps) * (norm_w + eps)
                     param.data.add_(r_at)
@@ -530,9 +530,8 @@ def train_v2_model(
                 aum_sum[idxs] += (true_l - max_other)
                 aum_count[idxs] += 1
 
-            # AWP adversarial weight perturbation step (starting at awp_start_epoch)
+            # AWP adversarial weight perturbation step (scale-invariant direction; unscale ONCE after both backwards!)
             if awp is not None and epoch >= cfg.awp_start_epoch and (step % cfg.grad_accum_steps == 0 or step == len(train_loader)):
-                scaler.unscale_(optimizer)
                 awp.attack_step()
                 with torch.amp.autocast("cuda", enabled=use_fp16):
                     logits_adv, _ = forward_with_msd_and_aux(model, aux_head, msd_dropouts, inputs)
@@ -544,8 +543,7 @@ def train_v2_model(
             n_batches += 1
 
             if step % cfg.grad_accum_steps == 0 or step == len(train_loader):
-                if awp is None or epoch < cfg.awp_start_epoch:
-                    scaler.unscale_(optimizer)
+                scaler.unscale_(optimizer)
                 torch.nn.utils.clip_grad_norm_(list(model.parameters()) + list(aux_head.parameters()), cfg.max_grad_norm)
                 scaler.step(optimizer)
                 scaler.update()

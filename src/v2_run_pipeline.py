@@ -712,9 +712,12 @@ def main() -> None:
     args = p.parse_args()
 
     if args.stage in ("build", "all"):
-        build_v2_core_emotion_splits()
-        if not args.no_push:
-            git_sync("v2 Dataset: Built leakage-free 4-Core-Emotion splits (18,797/2,406/2,341)")
+        if not (V2_REPORT_DIR / "train_noise_audit.json").exists():
+            build_v2_core_emotion_splits()
+            if not args.no_push:
+                git_sync("v2 Dataset: Built leakage-free 4-Core-Emotion splits (18,797/2,406/2,341)")
+        else:
+            print("[SKIP V2 BUILD] Existing audited splits preserved.")
     if args.stage in ("audit", "all"):
         stage_train_noise_audit()
         if not args.no_push:
