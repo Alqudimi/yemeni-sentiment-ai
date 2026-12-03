@@ -1,6 +1,6 @@
 # 05 — سجل التنفيذ الزمني والمنهجي خطوة بخطوة (Execution Journal: How, How Long & What Result)
 
-> آخر تحديث تلقائي: `2026-12-02 21:08 UTC` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **141.7 دقيقة (8500 ثانية)** عبر **23 تجربة مكتملة**.
+> آخر تحديث تلقائي: `2026-12-03 18:22 UTC` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **137.8 دقيقة (8266 ثانية)** عبر **23 تجربة مكتملة**.
 
 ## ملخص المراحل: كيف نُفّذت، كم استغرقت، وماذا كانت النتيجة؟
 
@@ -12,14 +12,19 @@
 | **Phase 10: التحقق من استئناف Checkpoints** | `tests/test_checkpoint_resume.py` — إيقاف حقيقي بعد Epoch 1 واستعادة Model+Opt+Sched+Scaler+RNG | ~24 ثانية | اجتاز الاختبار `[PASS]` بعد إصلاح استعادة CPU ByteTensor للـ RNG |
 | **Phase 6.1–6.2: مقارنة المعالجة والطول** | `src/run_experiments.py --stage prep_ablation` — 4 استراتيجيات نصية + 3 أطوال (`96/128/256`) على `SaudiBERT` (Val فقط) + تسريع 3.4× | 36.5 دقيقة (2193s) | فازت **`conservative` (`0.5609`)** على `raw` (`0.5365`) و`moderate` (`0.5362`) و`broad` (`0.5594`)؛ و**`max_length=128`** |
 | **Phase 6.3: Optuna HPO** | `src/optimize.py` — 6 تجارب TPE عبر SQLite على `SaudiBERT` (Val Macro F1 فقط) | 31.8 دقيقة (1908s) | أفضل تجربة Trial #4: **`val_macro_f1 = 0.5741`** (`lr=4.60e-5`, `bs=64`, `dropout=0.2`, `head_mult=5`, `cosine`) |
-| **Phase 8: تقنيات Fine-Tuning المتقدمة** | `src/run_experiments.py --stage advanced_ft` + `src/domain_adapt.py` — 5 دوال خسارة + LoRA + Gradual Unfreezing + Freeze-6 + Train-Only DAPT-MLM (`bs=32x4`) | 58.7 دقيقة (3525s) | فازت **`focal_loss` (`0.5663`, BalAcc `0.5907`)**؛ `gradual_unfreeze=0.5679`, `freeze_bottom_6=0.5670`, `LoRA(1.84%)=0.5602`؛ DAPT-MLM (`-0.0010` Macro F1، `+0.0023` WF1) |
-| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | 14.6 دقيقة (874s) | جارٍ التنفيذ الآن على Tesla T4 GPU... |
+| **Phase 8: تقنيات Fine-Tuning المتقدمة** | `src/run_experiments.py --stage advanced_ft` + `src/domain_adapt.py` — 5 دوال خسارة + LoRA + Gradual Unfreezing + Freeze-6 + Train-Only DAPT-MLM (`bs=32x4`) | 54.3 دقيقة (3260s) | فازت **`focal_loss` (`0.5663`, BalAcc `0.5907`)**؛ `gradual_unfreeze=0.5679`, `freeze_bottom_6=0.5670`, `LoRA(1.84%)=0.5602`؛ DAPT-MLM (`-0.0010` Macro F1، `+0.0023` WF1) |
+| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | 15.1 دقيقة (906s) | جارٍ التنفيذ الآن على Tesla T4 GPU... |
 | **Phases 9–17: Ensemble + Error Analysis + HF Hub** | `src/ensemble.py` + `src/evaluate.py` + `src/verify_live_inference.py` + `src/upload.py` + `src/generate_final_report.py` | مجدول تلقائيًا | مجدول تلقائيًا فور انتهاء Benchmark |
 
 ## سجل التزامات GitHub (Full Traceability Log)
 
 | Commit | Timestamp | Description |
 |---|---|---|
+| `662edfe` | 2026-12-03 18:13 | Update copyright holder in LICENSE to Abdulaziz mohammed Alqudimi |
+| `57fb401` | 2026-12-03 18:13 | Set developer and publisher metadata to Abdulaziz mohammed Alqudimi (Alqudimi) |
+| `7cda089` | 2026-12-03 18:11 | Make Phase 7 benchmark artifact-aware resumable and sync to GitHub after every model/seed run |
+| `610df4a` | 2026-12-02 22:53 | docs: add professional bilingual documentation set, CI workflows, and community templates |
+| `34b8d0c` | 2026-12-02 21:08 | Sync SaudiBERT Phase 7 benchmark seeds 42 & 102 (Test Macro F1: 0.5285 & 0.5279) and update docs/ |
 | `787000d` | 2026-12-02 20:49 | Add auto-generated docs/05_EXECUTION_JOURNAL.md tracking how each phase ran, exact duration, results, and Git commit trace |
 | `09927b4` | 2026-12-02 20:45 | Phase 8: Advanced FT ablations (loss=focal_loss, LoRA/Freezing/DAPT-MLM) complete |
 | `98d5d1d` | 2026-12-02 20:33 | Sync freeze_bottom_6 result (val_macro_f1=0.5670) and use grad_accum=4 (bs=32x4) for OOM-safe 75k-vocab DAPT-MLM |
@@ -40,5 +45,3 @@
 | `fa12895` | 2026-12-02 17:44 | Include newly-initialized pooler in differential head LR group and add end-to-end checkpoint resume verification test |
 | `071f879` | 2026-12-02 17:43 | Add automated final research report & README generator |
 | `967b44d` | 2026-12-02 17:41 | Add master pipeline orchestrator, full experiment suite (Phases 6-13), and model/tokenizer audit |
-| `2d4e844` | 2026-12-02 17:39 | Build modular pipeline: configs, Yemeni preprocessing, deduplication, dataset builder, resumable trainer, Optuna HPO, DAPT-MLM, ensemble, inference, upload, and tests |
-| `98dc32a` | 2026-12-02 17:28 | Phase 1: Dataset discovery, download verification, and initial exploration report |

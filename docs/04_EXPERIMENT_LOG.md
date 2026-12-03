@@ -1,6 +1,6 @@
 # 04 — سجل التجارب الكامل (Live Experiment Ledger)
 
-> آخر تحديث تلقائي: `2026-12-02 21:08 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
+> آخر تحديث تلقائي: `2026-12-03 18:22 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
 
 | Run Name | Model | Text | FT Mode | Loss | MaxLen | Seed | Val Macro F1 | Val WF1 | Val Acc | Val ECE (Cal) | Test Macro F1 | Test Acc | Time |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -10,9 +10,9 @@
 | `adv_ft_saudibert_freeze_bottom_6` | `SaudiBERT` | `text_conservative` | `freeze_bottom_6` | `focal` | 128 | 42 | **0.5670** | 0.6950 | 0.6923 | 0.0308 | *(Val-only)* | — | 265s |
 | `bench_saudibert_seed102` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 102 | **0.5669** | 0.6983 | 0.6967 | 0.0287 | 0.5279 | 0.6783 | 415s |
 | `adv_loss_saudibert_focal_loss` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5663** | 0.7014 | 0.6993 | 0.0294 | *(Val-only)* | — | 332s |
-| `bench_saudibert_seed42` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5655** | 0.6994 | 0.6973 | 0.0277 | 0.5285 | 0.6800 | 459s |
 | `adv_dapt_saudibert_ft` | `saudibert_yemeni_dapt_mlm` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5653** | 0.7037 | 0.7006 | 0.0331 | *(Val-only)* | — | 433s |
 | `saudibert_yemeni_hpo_trial_01` | `SaudiBERT` | `text_conservative` | `full` | `weighted_ce` | 128 | 42 | **0.5647** | 0.6941 | 0.6896 | 0.0300 | *(Val-only)* | — | 338s |
+| `bench_saudibert_seed42` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5625** | 0.6993 | 0.6972 | 0.0291 | 0.5278 | 0.6803 | 491s |
 | `adv_loss_saudibert_weighted_ce_sqrt` | `SaudiBERT` | `text_conservative` | `full` | `weighted_ce` | 128 | 42 | **0.5610** | 0.6984 | 0.6949 | 0.0345 | *(Val-only)* | — | 332s |
 | `ablation_prep_saudibert_conservative` | `SaudiBERT` | `text_conservative` | `full` | `cross_entropy` | 128 | 42 | **0.5609** | 0.7045 | 0.7088 | 0.0293 | *(Val-only)* | — | 340s |
 | `ablation_len_saudibert_conservative_96` | `SaudiBERT` | `text_conservative` | `full` | `cross_entropy` | 96 | 42 | **0.5607** | 0.7090 | 0.7115 | 0.0306 | *(Val-only)* | — | 332s |
