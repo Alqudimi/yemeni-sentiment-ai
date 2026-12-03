@@ -1,11 +1,12 @@
 # 04 — سجل التجارب الكامل (Live Experiment Ledger)
 
-> آخر تحديث تلقائي: `2026-12-03 18:57 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
+> آخر تحديث تلقائي: `2026-12-03 19:05 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
 
 | Run Name | Model | Text | FT Mode | Loss | MaxLen | Seed | Val Macro F1 | Val WF1 | Val Acc | Val ECE (Cal) | Test Macro F1 | Test Acc | Time |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `bench_saudibert_seed2026` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 2026 | **0.5743** | 0.7024 | 0.7000 | 0.0254 | 0.5343 | 0.6819 | 512s |
 | `saudibert_yemeni_hpo_trial_04` | `SaudiBERT` | `text_conservative` | `full` | `cross_entropy` | 128 | 42 | **0.5741** | 0.7019 | 0.7027 | 0.0372 | *(Val-only)* | — | 342s |
+| `bench_marbertv2_seed2026` | `MARBERTv2` | `text_conservative` | `full` | `focal` | 128 | 2026 | **0.5723** | 0.6974 | 0.6940 | 0.0271 | 0.5313 | 0.6879 | 474s |
 | `saudibert_yemeni_hpo_trial_02` | `SaudiBERT` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5721** | 0.6927 | 0.6901 | 0.0218 | *(Val-only)* | — | 304s |
 | `adv_ft_saudibert_gradual_unfreeze` | `SaudiBERT` | `text_conservative` | `gradual_unfreeze` | `focal` | 128 | 42 | **0.5679** | 0.7014 | 0.6990 | 0.0258 | *(Val-only)* | — | 341s |
 | `bench_marbertv2_seed42` | `MARBERTv2` | `text_conservative` | `full` | `focal` | 128 | 42 | **0.5678** | 0.6950 | 0.6908 | 0.0241 | 0.5349 | 0.6865 | 587s |
