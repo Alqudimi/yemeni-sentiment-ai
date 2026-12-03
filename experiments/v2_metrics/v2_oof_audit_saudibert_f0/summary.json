@@ -1,0 +1,165 @@
+{
+  "config": {
+    "run_name": "v2_oof_audit_saudibert_f0",
+    "model_name": "faisalq/SaudiBERT",
+    "text_col": "text_conservative",
+    "max_length": 128,
+    "batch_size": 64,
+    "eval_batch_size": 256,
+    "grad_accum_steps": 1,
+    "learning_rate": 3.5e-05,
+    "head_lr_mult": 4.0,
+    "llrd_decay": 0.93,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_epochs": 3,
+    "early_stopping_patience": 2,
+    "max_grad_norm": 1.0,
+    "dropout": 0.15,
+    "multi_sample_dropouts": 5,
+    "label_smoothing": 0.03,
+    "use_class_weights": true,
+    "class_weight_power": 0.25,
+    "rdrop_alpha": 0.0,
+    "aux_loss_weight": 0.2,
+    "use_awp": false,
+    "awp_start_epoch": 1,
+    "awp_lr": 0.0001,
+    "awp_eps": 0.001,
+    "use_ema": false,
+    "ema_decay": 0.995,
+    "gradient_checkpointing": false,
+    "seed": 42,
+    "fp16": true,
+    "use_sample_weights": false,
+    "eval_test": false,
+    "save_best_hf_model": false
+  },
+  "total_params": 143644420,
+  "best_epoch": 2,
+  "best_source": "raw",
+  "best_val_macro_f1": 0.8931,
+  "best_val_accuracy": 0.9372,
+  "temperature": 0.9576,
+  "total_train_seconds": 68.1,
+  "history": [
+    {
+      "epoch": 1,
+      "source": "raw",
+      "train_loss": 0.6863,
+      "val_macro_f1": 0.8857,
+      "val_accuracy": 0.9316,
+      "val_mcc": 0.8904,
+      "val_ece": 0.0204,
+      "epoch_seconds": 22.5
+    },
+    {
+      "epoch": 2,
+      "source": "raw",
+      "train_loss": 0.3602,
+      "val_macro_f1": 0.8931,
+      "val_accuracy": 0.9372,
+      "val_mcc": 0.8989,
+      "val_ece": 0.0188,
+      "epoch_seconds": 23.3
+    },
+    {
+      "epoch": 3,
+      "source": "raw",
+      "train_loss": 0.2916,
+      "val_macro_f1": 0.893,
+      "val_accuracy": 0.9368,
+      "val_mcc": 0.8982,
+      "val_ece": 0.0178,
+      "epoch_seconds": 22.3
+    }
+  ],
+  "val_metrics_raw": {
+    "accuracy": 0.9372176351456614,
+    "balanced_accuracy": 0.8962323235371247,
+    "macro_precision": 0.8901215288680818,
+    "macro_recall": 0.8962323235371247,
+    "macro_f1": 0.8930955011860453,
+    "weighted_f1": 0.9373345416832328,
+    "mcc": 0.898921150126523,
+    "nll": 0.20138564582991275,
+    "ece": 0.018784435543438133,
+    "brier_score": 0.09744160578037164,
+    "top2_accuracy": 0.9859791244742172,
+    "top3_accuracy": 0.9971958248948435,
+    "roc_auc_ovr_macro": 0.9898018230668343,
+    "roc_auc_ovr_weighted": 0.9910639090176873,
+    "pr_auc_macro": 0.9487440402673749,
+    "pr_auc_weighted": 0.9781152049254401,
+    "per_class": {
+      "حب وفخر وفرح": {
+        "precision": 0.9614,
+        "recall": 0.9408,
+        "f1": 0.951,
+        "support": 2755
+      },
+      "غضب وكراهية": {
+        "precision": 0.9502,
+        "recall": 0.9653,
+        "f1": 0.9577,
+        "support": 2768
+      },
+      "حزن وتعاطف": {
+        "precision": 0.8192,
+        "recall": 0.8399,
+        "f1": 0.8294,
+        "support": 356
+      },
+      "أمل وامتنان": {
+        "precision": 0.8297,
+        "recall": 0.8389,
+        "f1": 0.8343,
+        "support": 540
+      }
+    }
+  },
+  "val_metrics_calibrated": {
+    "accuracy": 0.9372176351456614,
+    "balanced_accuracy": 0.8962323235371247,
+    "macro_precision": 0.8901215288680818,
+    "macro_recall": 0.8962323235371247,
+    "macro_f1": 0.8930955011860453,
+    "weighted_f1": 0.9373345416832328,
+    "mcc": 0.898921150126523,
+    "nll": 0.20090502110330702,
+    "ece": 0.015546202208967946,
+    "brier_score": 0.09785474080502547,
+    "top2_accuracy": 0.9859791244742172,
+    "top3_accuracy": 0.9971958248948435,
+    "roc_auc_ovr_macro": 0.9897964671545924,
+    "roc_auc_ovr_weighted": 0.9910604511016271,
+    "pr_auc_macro": 0.9486921133161159,
+    "pr_auc_weighted": 0.9780949546504707,
+    "per_class": {
+      "حب وفخر وفرح": {
+        "precision": 0.9614,
+        "recall": 0.9408,
+        "f1": 0.951,
+        "support": 2755
+      },
+      "غضب وكراهية": {
+        "precision": 0.9502,
+        "recall": 0.9653,
+        "f1": 0.9577,
+        "support": 2768
+      },
+      "حزن وتعاطف": {
+        "precision": 0.8192,
+        "recall": 0.8399,
+        "f1": 0.8294,
+        "support": 356
+      },
+      "أمل وامتنان": {
+        "precision": 0.8297,
+        "recall": 0.8389,
+        "f1": 0.8343,
+        "support": 540
+      }
+    }
+  }
+}

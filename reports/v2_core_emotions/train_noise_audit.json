@@ -1,0 +1,14 @@
+{
+  "train_rows": 18797,
+  "oof_marbertv2_acc": 0.9402,
+  "oof_saudibert_acc": 0.9405,
+  "oof_consensus_acc": 0.9455,
+  "oof_consensus_macro_f1": 0.9069,
+  "cleanlab_total_flagged": 328,
+  "cleanlab_flagged_pct": 1.74,
+  "consensus_high_conf_pruned_weight0": 230,
+  "consensus_pruned_pct": 1.22,
+  "borderline_downweighted_035": 98,
+  "untouched_full_weight_100": 18469,
+  "leakage_guarantee": "Val and Test splits were NEVER inspected, modified, or filtered during Train noise auditing."
+}
