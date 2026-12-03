@@ -134,6 +134,10 @@ def generate_reports() -> None:
     report_md = f"""# التقرير البحثي والهندسي النهائي — تصنيف المشاعر باللهجة العربية اليمنية
 # Final Research & Engineering Report — Yemeni Arabic Dialect Sentiment & Emotion Classification
 
+- **المطور / الناشر (Developer / Publisher)**: Abdulaziz mohammed Alqudimi
+- **حساب GitHub**: [`Alqudimi`](https://github.com/Alqudimi/yemeni-sentiment-ai)
+- **البريد الإلكتروني (Email)**: `abodx1234freey@gmail.com`
+
 ---
 
 ## ملخص تنفيذي (Executive Summary)
@@ -303,24 +307,82 @@ python3 -m src.inference --mode ensemble --text "الله يسعدكم والل�
     out_report = PROJECT_ROOT / "reports" / "final_evaluation" / "FINAL_RESEARCH_REPORT.md"
     out_report.write_text(report_md, encoding="utf-8")
 
-    # Also generate clean top-level README.md
-    readme_md = f"""# Yemeni Arabic Dialect Sentiment & Emotion Classification (`yemeni-sentiment-ai`)
+    # Also generate polished top-level README.md preserving rich badges, architecture, live results & author info
+    hf_rows = []
+    if isinstance(upload_res, list) and upload_res:
+        for u in upload_res:
+            if u.get("uploaded"):
+                hf_rows.append(
+                    f"| [`{u['repo_id']}`]({u['url']}) | Private={u['private']} | Reload Verified={u.get('post_upload_verification', {}).get('passed', 'N/A')} |"
+                )
+            else:
+                hf_rows.append(
+                    f"| `{u['repo_name']}` | Packaged locally (`models/{u['repo_name']}`) | Pending upload ({u.get('reason', '')}) |"
+                )
+    else:
+        for item in final_sel.get("models_to_publish", []):
+            hf_rows.append(f"| `{item['repo_name']}` | Packaged locally | Ready for HF Hub upload |")
+
+    best_hf_model_id = (
+        next((u["repo_id"] for u in upload_res if isinstance(upload_res, list) and u.get("uploaded") and "saudibert" in u.get("repo_id", "")), None)
+        if isinstance(upload_res, list)
+        else None
+    ) or "eng7mi/yemeni-sentiment-saudibert"
+
+    readme_md = f"""# 🇾🇪 Yemeni Arabic Dialect Sentiment & Emotion Classification (`yemeni-sentiment-ai`)
+
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
+[![HuggingFace Transformers](https://img.shields.io/badge/🤗-Transformers-yellow.svg)](https://huggingface.co/transformers/)
+[![License](https://img.shields.io/badge/Code%20License-Apache%202.0-green.svg)](LICENSE)
 
 End-to-end research & engineering pipeline for **16-class Yemeni Arabic dialect sentiment and emotion classification** built from [`eng7mi/yemeni-sentiment`](https://huggingface.co/datasets/eng7mi/yemeni-sentiment) starting with [`faisalq/SaudiBERT`](https://huggingface.co/faisalq/SaudiBERT) and benchmarked fairly against `UBC-NLP/MARBERTv2`, `CAMeL-Lab/bert-base-arabic-camelbert-mix`, and `aubmindlab/bert-base-arabertv02`.
 
-## Key Results (Isolated Held-Out Test Set)
+> **Developer & Publisher**: **Abdulaziz mohammed Alqudimi** | GitHub: [`Alqudimi`](https://github.com/Alqudimi) | Email: `abodx1234freey@gmail.com`
 
-| Model | Test Macro F1 | Test Weighted F1 | Test Accuracy | Test MCC | Any-Label Acc | ECE (Calibrated) |
+---
+
+## 🧭 System Architecture
+
+```mermaid
+flowchart LR
+    A["HF Dataset\neng7mi/yemeni-sentiment\n(64,200 rows, 16 classes)"] --> B["Phase 2 Audit\n5-Fold Cleanlab + MiniLM\n+ KMeans + UMAP"]
+    B --> C["Phase 3-4 Cleaning\nYemeni Dialect Pipeline\n+ Mean-Centered Dedup (64,014)"]
+    C --> D["Phase 5 Splitting\nStratifiedGroupKFold\n(51,093 / 6,624 / 6,297)\nZero Leakage Verified"]
+    D --> E["Phase 6 & 8 Tuning\nSaudiBERT Prep/Len Ablation\nOptuna HPO + Losses + LoRA\n+ Freezing + Train-Only DAPT"]
+    E --> F["Phase 7 Benchmark\n4 Arabic Models x 3 Seeds\n(Isolated Test Set)"]
+    F --> G["Phase 9-12 Evaluation\nCalibrated Ensemble/Voting\n+ Error Analysis + Selection"]
+    G --> H["Phase 13-17 Delivery\nHF Hub + inference.py\n+ pytest + Final Report"]
+```
+
+---
+
+## 📊 Final Verified Results (Isolated Held-Out Test Set, N=6,297)
+
+| Model | Test Macro F1 (mean±std) | Test Weighted F1 | Test Accuracy | Test MCC | Any-Label Acc | ECE (Calibrated) |
 |---|---:|---:|---:|---:|---:|---:|
 {chr(10).join([
-    f"| `{slug}` | {b['test_macro_f1']['mean']:.4f} ± {b['test_macro_f1']['std']:.4f} | {b['test_weighted_f1']['mean']:.4f} | {b['test_accuracy']['mean']:.4f} | {b['test_mcc']['mean']:.4f} | {b['test_any_label_accuracy']['mean']:.4f} | {b['test_ece_cal']['mean']:.4f} |"
+    f"| `{slug}` | **{b['test_macro_f1']['mean']:.4f} ± {b['test_macro_f1']['std']:.4f}** | {b['test_weighted_f1']['mean']:.4f} | {b['test_accuracy']['mean']:.4f} | {b['test_mcc']['mean']:.4f} | {b['test_any_label_accuracy']['mean']:.4f} | {b['test_ece_cal']['mean']:.4f} |"
     for slug, b in sorted(bench.get("models", {}).items(), key=lambda kv: kv[1]["test_macro_f1"]["mean"], reverse=True)
 ])}
 | **Ensemble (`{best_ens_method}`)** | **{best_ens_test.get('macro_f1', 0):.4f}** | **{best_ens_test.get('weighted_f1', 0):.4f}** | **{best_ens_test.get('accuracy', 0):.4f}** | **{best_ens_test.get('mcc', 0):.4f}** | **{best_ens_test.get('any_label_accuracy', 0):.4f}** | **{best_ens_test.get('ece', 0):.4f}** |
 
-## Quick Start (Managed with `uv`)
+---
+
+## 🤗 Published Hugging Face Models
+
+| Repository | Visibility | Verification |
+|---|---|---|
+{chr(10).join(hf_rows)}
+
+---
+
+## 🚀 Quick Start & Reproducibility (Managed with `uv`)
 
 ```bash
+git clone https://github.com/Alqudimi/yemeni-sentiment-ai.git
+cd yemeni-sentiment-ai
+
 # Install exact reproducible environment with uv
 uv sync
 
@@ -339,8 +401,29 @@ export HF_TOKEN=hf_...
 uv run python -m src.upload
 ```
 
-## Full Research Report
-See [`reports/final_evaluation/FINAL_RESEARCH_REPORT.md`](reports/final_evaluation/FINAL_RESEARCH_REPORT.md) for complete answers to all 18 research questions, ablation tables, Cleanlab & semantic audits, calibration plots, and error analysis.
+### Using with Hugging Face `pipeline`
+```python
+from transformers import pipeline
+
+classifier = pipeline(
+    "text-classification",
+    model="{best_hf_model_id}"
+)
+print(classifier("الله يسعدكم والله مسلسل روعة وكفو يا أهل اليمن"))
+```
+
+---
+
+## 📚 Documentation & Full Research Report
+- **Full Final Research Report (18 Questions)**: [`reports/final_evaluation/FINAL_RESEARCH_REPORT.md`](reports/final_evaluation/FINAL_RESEARCH_REPORT.md)
+- **Arabic README**: [`README_AR.md`](README_AR.md)
+- **Project Spec & Checklist**: [`PROJECT_SPEC.md`](PROJECT_SPEC.md)
+- **Live Progress & Experiment Ledger**: [`docs/03_PROGRESS_AND_ROADMAP.md`](docs/03_PROGRESS_AND_ROADMAP.md) | [`docs/04_EXPERIMENT_LOG.md`](docs/04_EXPERIMENT_LOG.md) | [`docs/05_EXECUTION_JOURNAL.md`](docs/05_EXECUTION_JOURNAL.md)
+
+## 👤 Author & Publisher
+- **Name**: Abdulaziz mohammed Alqudimi
+- **GitHub**: [`Alqudimi`](https://github.com/Alqudimi)
+- **Email**: `abodx1234freey@gmail.com`
 """
     (PROJECT_ROOT / "README.md").write_text(readme_md, encoding="utf-8")
     print("[Report] Generated FINAL_RESEARCH_REPORT.md and README.md successfully.")

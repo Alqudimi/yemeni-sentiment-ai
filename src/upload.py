@@ -96,6 +96,7 @@ pipeline_tag: text-classification
 
 ## Model Details / تفاصيل النموذج
 
+- **Developer / المطور**: Abdulaziz mohammed Alqudimi (`Alqudimi` | `abodx1234freey@gmail.com`)
 - **Base Model**: `{base_model}` (License: `{base_license}`)
 - **Task**: 16-class Sentiment & Emotion Classification (`label_1` primary emotion, with multi-label-aware evaluation against `label_2`/`label_3`)
 - **Dataset**: `eng7mi/yemeni-sentiment` (`yemeni_sentiment_verified.csv`, 64,200 raw verified rows -> leakage-free deduplicated Train/Val/Test 80/10/10)
@@ -173,6 +174,8 @@ print(model.config.id2label[top_idx], float(probs[top_idx]))
 - **Sarcasm & Context**: Context-dependent Yemeni political/social sarcasm remains challenging without conversation thread history.
 
 ## Citation / الاقتباس العلمي
+
+Developed & published by **Abdulaziz mohammed Alqudimi** (GitHub: [`Alqudimi`](https://github.com/Alqudimi) | Email: `abodx1234freey@gmail.com`).
 
 Please cite both the Yemeni Sentiment Dataset (`eng7mi/yemeni-sentiment`) and the base model (`{base_model}`) when using this model for research.
 """

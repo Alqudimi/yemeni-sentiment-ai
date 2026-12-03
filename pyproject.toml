@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = { text = "Apache-2.0" }
 authors = [
-    { name = "Yemeni Sentiment AI Team (Alqudimi / eng7mi)" }
+    { name = "Abdulaziz mohammed Alqudimi", email = "abodx1234freey@gmail.com" }
 ]
 keywords = ["arabic-nlp", "yemeni-arabic", "sentiment-analysis", "emotion-classification", "saudibert", "marbert", "transformers"]
 
