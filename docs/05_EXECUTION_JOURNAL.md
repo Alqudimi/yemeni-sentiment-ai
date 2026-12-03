@@ -1,6 +1,6 @@
 # 05 — سجل التنفيذ الزمني والمنهجي خطوة بخطوة (Execution Journal: How, How Long & What Result)
 
-> آخر تحديث تلقائي: `2026-12-03 19:19 UTC` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **185.1 دقيقة (11107 ثانية)** عبر **29 تجربة مكتملة**.
+> آخر تحديث تلقائي: `2026-12-03 19:25 UTC` | إجمالي وقت التدريب المُقاس على GPU حتى الآن: **191.5 دقيقة (11488 ثانية)** عبر **30 تجربة مكتملة**.
 
 ## ملخص المراحل: كيف نُفّذت، كم استغرقت، وماذا كانت النتيجة؟
 
@@ -13,13 +13,14 @@
 | **Phase 6.1–6.2: مقارنة المعالجة والطول** | `src/run_experiments.py --stage prep_ablation` — 4 استراتيجيات نصية + 3 أطوال (`96/128/256`) على `SaudiBERT` (Val فقط) + تسريع 3.4× | 36.5 دقيقة (2193s) | فازت **`conservative` (`0.5609`)** على `raw` (`0.5365`) و`moderate` (`0.5362`) و`broad` (`0.5594`)؛ و**`max_length=128`** |
 | **Phase 6.3: Optuna HPO** | `src/optimize.py` — 6 تجارب TPE عبر SQLite على `SaudiBERT` (Val Macro F1 فقط) | 31.8 دقيقة (1908s) | أفضل تجربة Trial #4: **`val_macro_f1 = 0.5741`** (`lr=4.60e-5`, `bs=64`, `dropout=0.2`, `head_mult=5`, `cosine`) |
 | **Phase 8: تقنيات Fine-Tuning المتقدمة** | `src/run_experiments.py --stage advanced_ft` + `src/domain_adapt.py` — 5 دوال خسارة + LoRA + Gradual Unfreezing + Freeze-6 + Train-Only DAPT-MLM (`bs=32x4`) | 54.3 دقيقة (3260s) | فازت **`focal_loss` (`0.5663`, BalAcc `0.5907`)**؛ `gradual_unfreeze=0.5679`, `freeze_bottom_6=0.5670`, `LoRA(1.84%)=0.5602`؛ DAPT-MLM (`-0.0010` Macro F1، `+0.0023` WF1) |
-| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | 62.4 دقيقة (3746s) | جارٍ التنفيذ الآن على Tesla T4 GPU... |
+| **Phase 7: Benchmark النماذج الـ 4 × 3 بذور** | `src/run_experiments.py --stage benchmark` — `SaudiBERT`, `MARBERTv2`, `CAMeLBERT-Mix`, `AraBERTv02` × (`42, 102, 2026`) على Test المعزول | 68.8 دقيقة (4127s) | جارٍ التنفيذ الآن على Tesla T4 GPU... |
 | **Phases 9–17: Ensemble + Error Analysis + HF Hub** | `src/ensemble.py` + `src/evaluate.py` + `src/verify_live_inference.py` + `src/upload.py` + `src/generate_final_report.py` | مجدول تلقائيًا | مجدول تلقائيًا فور انتهاء Benchmark |
 
 ## سجل التزامات GitHub (Full Traceability Log)
 
 | Commit | Timestamp | Description |
 |---|---|---|
+| `91a2cc7` | 2026-12-03 19:19 | Phase 7 benchmark: bench_camelbert_mix_seed102 complete (val_macro_f1=0.5299, test_macro_f1=0.4904) |
 | `8192387` | 2026-12-03 19:12 | Phase 7 benchmark: bench_camelbert_mix_seed42 complete (val_macro_f1=0.5377, test_macro_f1=0.4985) |
 | `3a51e57` | 2026-12-03 19:05 | Phase 7 benchmark: bench_marbertv2_seed2026 complete (val_macro_f1=0.5723, test_macro_f1=0.5313) |
 | `5d2951a` | 2026-12-03 18:57 | Phase 7 benchmark: bench_marbertv2_seed102 complete (val_macro_f1=0.5641, test_macro_f1=0.5361) |
@@ -44,4 +45,3 @@
 | `12aff64` | 2026-12-02 19:34 | Save full PROJECT_SPEC.md compliance checklist, add OOF-CV ensemble method, embed Confusion Matrix in HF Model Cards, and add save/reload parity test |
 | `521cf54` | 2026-12-02 19:05 | Phase 6.1-6.2: Complete preprocessing (4x) and sequence-length (96/128/256) ablations on SaudiBERT |
 | `6c2ea52` | 2026-12-02 19:02 | Add zero-idle end-to-end autopilot script chaining Phases 6.3-17 with per-stage GitHub push and HF Hub upload |
-| `15624e7` | 2026-12-02 18:33 | Add continuous autopilot stage chaining with auto GitHub push, live HF username injection, and unseen Yemeni inference verifier |
