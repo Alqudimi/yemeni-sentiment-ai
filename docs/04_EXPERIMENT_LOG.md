@@ -1,6 +1,6 @@
 # 04 — سجل التجارب الكامل (Live Experiment Ledger)
 
-> آخر تحديث تلقائي: `2026-12-03 19:12 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
+> آخر تحديث تلقائي: `2026-12-03 19:19 UTC` | مرتّب تنازليًا حسب **Validation Macro F1** (المقياس الأساسي؛ جميع تجارب الاختيار والتحسين تتم على Validation فقط دون لمس Test).
 
 | Run Name | Model | Text | FT Mode | Loss | MaxLen | Seed | Val Macro F1 | Val WF1 | Val Acc | Val ECE (Cal) | Test Macro F1 | Test Acc | Time |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -31,4 +31,5 @@
 | `ablation_prep_saudibert_raw` | `SaudiBERT` | `text_raw` | `full` | `cross_entropy` | 128 | 42 | **0.5365** | 0.7076 | 0.7117 | 0.0290 | *(Val-only)* | — | 346s |
 | `ablation_prep_saudibert_moderate` | `SaudiBERT` | `text_moderate` | `full` | `cross_entropy` | 128 | 42 | **0.5362** | 0.7026 | 0.7073 | 0.0299 | *(Val-only)* | — | 340s |
 | `saudibert_yemeni_hpo_trial_00` | `SaudiBERT` | `text_conservative` | `full` | `label_smoothing` | 128 | 42 | **0.5350** | 0.7041 | 0.7088 | 0.0371 | *(Val-only)* | — | 306s |
+| `bench_camelbert_mix_seed102` | `bert-base-arabic-camelbert-mix` | `text_conservative` | `full` | `focal` | 128 | 102 | **0.5299** | 0.6787 | 0.6762 | 0.0359 | 0.4904 | 0.6559 | 371s |
 | `saudibert_yemeni_hpo_trial_03` | `SaudiBERT` | `text_conservative` | `full` | `cross_entropy` | 128 | 42 | **0.5218** | 0.6977 | 0.7035 | 0.0338 | *(Val-only)* | — | 305s |
